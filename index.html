@@ -1,0 +1,3411 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <script type="module" src="/@vite/client"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>안개숲 기록관 — 1552</title>
+    <meta
+      name="description"
+      content="1552년 조선과 일본 사이 동해의 영계 안개숲과 유호당, 영원꽃밭, 그리고 네 명의 신을 기록한 세계관 아카이브."
+    />
+    <meta property="og:title" content="안개숲 기록관 — 1552" />
+    <meta
+      property="og:description"
+      content="1552년 조선과 일본 사이 동해의 영계 안개숲과 유호당, 영원꽃밭, 그리고 네 명의 신을 기록한 세계관 아카이브."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --font-serif: "Gowun Batang", Georgia, serif;
+        --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif;
+        --font-numeral: "Cormorant Garamond", "Gowun Batang", serif;
+
+        --washi-bg: #F3F2EE;
+        --washi-surface: #ECEAE3;
+        --washi-band: #E5E2D9;
+        --washi-border: #D5D1C7;
+        --washi-border-soft: #E0DDD4;
+        --sumi: #1B1E23;
+        --sumi-body: #32373E;
+        --sumi-muted: #525861;
+        --sumi-subtle: #6D737C;
+        --shrine-red: #9E2F23;
+        --shrine-red-dark: #7F241A;
+        --mist-pine: #294147;
+        --mist-night: #0E1217;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--mist-night);
+      }
+
+      html.archive-mode {
+        background-color: var(--washi-bg);
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--sumi);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      h1, h2, h3, h4, p, dl, dt, dd, blockquote {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font-family: inherit;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        padding: 0;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid var(--shrine-red);
+        outline-offset: 2px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .font-serif {
+        font-family: var(--font-serif);
+      }
+
+      .font-numeral {
+        font-family: var(--font-numeral);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Keyframes */
+      @keyframes mist-drift-slow {
+        0% {
+          transform: translate3d(-4%, 0, 0) scale(1.04);
+          opacity: 0.34;
+        }
+        50% {
+          transform: translate3d(4%, -1.5%, 0) scale(1.08);
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate3d(-4%, 0, 0) scale(1.04);
+          opacity: 0.34;
+        }
+      }
+
+      @keyframes mist-drift-reverse {
+        0% {
+          transform: translate3d(5%, 1%, 0) scale(1.06);
+          opacity: 0.28;
+        }
+        50% {
+          transform: translate3d(-5%, -1%, 0) scale(1.02);
+          opacity: 0.44;
+        }
+        100% {
+          transform: translate3d(5%, 1%, 0) scale(1.06);
+          opacity: 0.28;
+        }
+      }
+
+      @keyframes gate-reveal {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 12px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @keyframes petal-drift {
+        0% {
+          transform: translate3d(0, -10px, 0) rotate(0deg);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.72;
+        }
+        80% {
+          opacity: 0.58;
+        }
+        100% {
+          transform: translate3d(48px, 140px, 0) rotate(130deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes mist-gather {
+        0% {
+          opacity: 0;
+          transform: scale(1.06);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes mist-part-left {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(-112%, -3%, 0) scale(1.12);
+          opacity: 0;
+        }
+      }
+
+      @keyframes mist-part-right {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translate3d(112%, 2%, 0) scale(1.12);
+          opacity: 0;
+        }
+      }
+
+      @keyframes mist-center-dissolve {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.94;
+        }
+        100% {
+          transform: translate3d(0, -4%, 0) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .animate-mist-slow {
+        animation: mist-drift-slow 24s ease-in-out infinite;
+      }
+
+      .animate-mist-reverse {
+        animation: mist-drift-reverse 30s ease-in-out infinite;
+      }
+
+      .animate-gate-reveal {
+        animation: gate-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .animate-petal {
+        animation: petal-drift 12s linear infinite;
+      }
+
+      .animate-mist-gather {
+        animation: mist-gather 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .animate-mist-part-left {
+        animation: mist-part-left 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .animate-mist-part-right {
+        animation: mist-part-right 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .animate-mist-center-dissolve {
+        animation: mist-center-dissolve 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-mist-slow,
+        .animate-mist-reverse,
+        .animate-gate-reveal,
+        .animate-petal,
+        .animate-mist-gather,
+        .animate-mist-part-left,
+        .animate-mist-part-right,
+        .animate-mist-center-dissolve {
+          animation: none !important;
+          transform: none !important;
+        }
+      }
+
+      /* Shared fallback image block */
+      .img-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        background: linear-gradient(135deg, #232A30 0%, #313A42 50%, #1A1F24 100%);
+        color: #ECEAE3;
+      }
+
+      .img-fallback .bar {
+        width: 40px;
+        height: 1px;
+        background: var(--shrine-red);
+        margin-bottom: 16px;
+      }
+
+      .img-fallback .title {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        letter-spacing: 0.04em;
+      }
+
+      .img-fallback .sub {
+        font-size: 12px;
+        color: #C7C2B6;
+        margin-top: 8px;
+      }
+
+      /* Entrance Screen */
+      #entrance-screen {
+        position: relative;
+        min-height: 100vh;
+        width: 100%;
+        overflow: hidden;
+        background-color: var(--mist-night);
+        color: #F3F2EE;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      #entrance-screen.exiting {
+        opacity: 0;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+
+      .entrance-bg {
+        position: absolute;
+        inset: 0;
+      }
+
+      .entrance-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .entrance-scrim-v {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(11, 14, 18, 0.9) 0%,
+          rgba(14, 18, 23, 0.52) 50%,
+          rgba(14, 18, 23, 0.6) 100%
+        );
+      }
+
+      .entrance-scrim-h {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to right,
+          rgba(11, 14, 18, 0.78) 0%,
+          rgba(11, 14, 18, 0) 55%,
+          rgba(11, 14, 18, 0.52) 100%
+        );
+      }
+
+      .entrance-mist-layer {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .entrance-mist-a {
+        position: absolute;
+        left: -96px;
+        right: -96px;
+        bottom: 0;
+        height: 55%;
+        background:
+          radial-gradient(ellipse 60% 55% at 25% 82%, rgba(212, 220, 224, 0.22), transparent 70%),
+          radial-gradient(ellipse 55% 45% at 78% 72%, rgba(196, 206, 212, 0.16), transparent 72%);
+      }
+
+      .entrance-mist-b {
+        position: absolute;
+        left: -96px;
+        right: -96px;
+        top: 25%;
+        height: 50%;
+        background: radial-gradient(
+          ellipse 50% 45% at 62% 55%,
+          rgba(188, 200, 208, 0.14),
+          transparent 70%
+        );
+      }
+
+      .entrance-inner {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 1360px;
+        margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .entrance-inner {
+          padding-left: 40px;
+          padding-right: 40px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .entrance-inner {
+          padding-left: 56px;
+          padding-right: 56px;
+        }
+      }
+
+      .entrance-header {
+        padding-top: 32px;
+        padding-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .entrance-brand {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .entrance-era {
+        font-size: 13px;
+        color: #D1CEC6;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .entrance-hero {
+        padding-top: 48px;
+        padding-bottom: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .entrance-copy {
+        max-width: 672px;
+      }
+
+      .entrance-kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: #D9D5CC;
+        letter-spacing: 0.02em;
+        margin-bottom: 20px;
+      }
+
+      .entrance-title {
+        font-family: var(--font-serif);
+        font-size: clamp(3.25rem, 8vw, 6.25rem);
+        font-weight: 400;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+        color: #F6F5F1;
+      }
+
+      .entrance-rule {
+        width: 64px;
+        height: 1px;
+        background: var(--shrine-red);
+        margin: 28px 0;
+      }
+
+      .entrance-desc {
+        font-family: var(--font-serif);
+        font-size: clamp(1.0625rem, 2vw, 1.25rem);
+        line-height: 1.8;
+        color: #E5E2DA;
+        max-width: 576px;
+      }
+
+      .entrance-actions {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .btn-enter {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 28px;
+        background: var(--shrine-red);
+        color: #F6F5F1;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-enter:hover {
+        background: #B2382B;
+      }
+
+      .btn-enter svg {
+        transition: transform 0.2s ease;
+      }
+
+      .btn-enter:hover svg {
+        transform: translateX(4px);
+      }
+
+      .entrance-hint {
+        font-size: 13px;
+        color: #C7C4BC;
+        line-height: 1.6;
+      }
+
+      .entrance-footer {
+        padding-top: 24px;
+        padding-bottom: 32px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 12px;
+        color: #C7C4BC;
+      }
+
+      @media (min-width: 640px) {
+        .entrance-footer {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+      }
+
+      /* Mist Parting Overlay */
+      #mist-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      #mist-center {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 95% 85% at 50% 50%,
+          rgba(235, 238, 239, 0.96) 0%,
+          rgba(206, 214, 217, 0.88) 46%,
+          rgba(154, 168, 174, 0.72) 78%,
+          rgba(28, 36, 44, 0.55) 100%
+        );
+      }
+
+      #mist-left {
+        position: absolute;
+        top: -64px;
+        bottom: -64px;
+        left: -96px;
+        width: 76%;
+        background:
+          radial-gradient(ellipse 75% 70% at 72% 48%, rgba(240, 242, 241, 0.98) 0%, rgba(214, 222, 224, 0.92) 45%, rgba(168, 180, 185, 0.65) 75%, transparent 100%),
+          radial-gradient(ellipse 65% 58% at 32% 72%, rgba(224, 230, 232, 0.92) 0%, rgba(176, 188, 192, 0.68) 60%, transparent 100%);
+        filter: blur(18px);
+      }
+
+      #mist-right {
+        position: absolute;
+        top: -64px;
+        bottom: -64px;
+        right: -96px;
+        width: 76%;
+        background:
+          radial-gradient(ellipse 75% 70% at 28% 52%, rgba(238, 240, 239, 0.98) 0%, rgba(210, 219, 222, 0.92) 45%, rgba(162, 176, 182, 0.65) 75%, transparent 100%),
+          radial-gradient(ellipse 65% 58% at 68% 28%, rgba(222, 228, 230, 0.92) 0%, rgba(172, 184, 188, 0.68) 60%, transparent 100%);
+        filter: blur(18px);
+      }
+
+      /* Internal Archive */
+      #archive-screen {
+        min-height: 100vh;
+        background-color: var(--washi-bg);
+        color: var(--sumi);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 40px;
+          padding-right: 40px;
+        }
+      }
+
+      /* Sticky Top Bar (3 zones) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(243, 242, 238, 0.95);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      #read-progress {
+        height: 2px;
+        width: 0%;
+        background: var(--shrine-red);
+        transition: width 150ms ease-out;
+      }
+
+      .topbar-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-link {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .top-nav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        color: var(--sumi-muted);
+      }
+
+      .top-nav a {
+        padding: 4px 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border-bottom: 1px solid transparent;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .top-nav a:hover {
+        color: var(--sumi);
+        border-bottom-color: var(--shrine-red);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn-return {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        background: var(--sumi);
+        color: var(--washi-bg);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease;
+      }
+
+      .btn-return:hover {
+        background: var(--shrine-red);
+      }
+
+      .btn-mobile-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: var(--sumi);
+      }
+
+      @media (min-width: 640px) {
+        .btn-return {
+          display: inline-flex;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .top-nav {
+          display: flex;
+        }
+        .btn-mobile-menu {
+          display: none;
+        }
+      }
+
+      .mobile-drawer {
+        border-top: 1px solid var(--washi-border);
+        background: var(--washi-bg);
+        padding: 16px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .mobile-drawer a {
+        padding: 10px 0;
+        font-size: 14px;
+        color: var(--sumi-body);
+        border-bottom: 1px solid var(--washi-band);
+      }
+
+      .mobile-drawer .btn-mobile-return {
+        margin-top: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        background: var(--sumi);
+        color: var(--washi-bg);
+      }
+
+      /* Sections */
+      .section {
+        scroll-margin-top: 84px;
+        padding-top: 80px;
+        padding-bottom: 80px;
+        border-top: 1px solid var(--washi-border);
+      }
+
+      @media (min-width: 1024px) {
+        .section {
+          padding-top: 112px;
+          padding-bottom: 112px;
+        }
+      }
+
+      .section-tinted {
+        background: rgba(236, 234, 227, 0.55);
+      }
+
+      .section-kicker {
+        font-size: 12px;
+        color: var(--sumi-subtle);
+        letter-spacing: 0.04em;
+      }
+
+      .section-kicker .num {
+        font-family: var(--font-numeral);
+        font-size: 14px;
+        margin-right: 6px;
+      }
+
+      .section-title {
+        font-family: var(--font-serif);
+        font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+        font-weight: 400;
+        line-height: 1.25;
+        margin-top: 12px;
+        color: var(--sumi);
+      }
+
+      .section-lead {
+        font-size: 15px;
+        line-height: 1.85;
+        color: #40464E;
+        margin-top: 16px;
+      }
+
+      /* Hero */
+      .hero-section {
+        padding-top: 56px;
+        padding-bottom: 48px;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-section {
+          padding-top: 80px;
+          padding-bottom: 64px;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 48px;
+        }
+      }
+
+      .hero-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--sumi-subtle);
+      }
+
+      .hero-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.25rem, 4.4vw, 3.65rem);
+        font-weight: 400;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+        margin-top: 20px;
+      }
+
+      .hero-desc {
+        font-size: 15.5px;
+        line-height: 1.85;
+        color: #40464E;
+        margin-top: 24px;
+        max-width: 560px;
+      }
+
+      .hero-cta-row {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .btn-primary {
+        display: inline-block;
+        padding: 12px 24px;
+        background: var(--shrine-red);
+        color: var(--washi-bg);
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--shrine-red-dark);
+      }
+
+      .link-underline {
+        font-size: 14px;
+        color: var(--sumi);
+        border-bottom: 1px solid var(--sumi);
+        padding-bottom: 4px;
+        white-space: nowrap;
+        transition: color 0.18s ease, border-color 0.18s ease;
+      }
+
+      .link-underline:hover {
+        color: var(--shrine-red);
+        border-bottom-color: var(--shrine-red);
+      }
+
+      .hero-image-box {
+        border: 1px solid var(--washi-border);
+        background: var(--washi-surface);
+        overflow: hidden;
+        min-height: 280px;
+      }
+
+      .hero-image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .facts-ribbon {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--washi-border);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      @media (min-width: 1024px) {
+        .facts-ribbon {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .fact-label {
+        font-size: 12px;
+        color: var(--sumi-subtle);
+      }
+
+      .fact-value {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        color: var(--sumi);
+        margin-top: 4px;
+      }
+
+      /* Grid Helpers */
+      .grid-12 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      @media (min-width: 1024px) {
+        .grid-12 {
+          grid-template-columns: repeat(12, 1fr);
+          gap: 48px;
+        }
+        .col-5 { grid-column: span 5; }
+        .col-7 { grid-column: span 7; }
+      }
+
+      /* Segmented Control */
+      .segmented {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: var(--washi-band);
+      }
+
+      .segmented button {
+        padding: 6px 16px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--sumi-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .segmented button:hover {
+        color: var(--sumi);
+      }
+
+      .segmented button.active {
+        background: var(--washi-bg);
+        color: var(--sumi);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      /* Perception Matrix */
+      .perception-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      .perception-summary {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        line-height: 1.75;
+        color: var(--sumi);
+        margin-top: 24px;
+      }
+
+      .perception-rows {
+        margin-top: 24px;
+        border-top: 1px solid var(--washi-border);
+      }
+
+      .perception-row {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--washi-border);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      @media (min-width: 640px) {
+        .perception-row {
+          grid-template-columns: 140px 1fr;
+          gap: 16px;
+          align-items: baseline;
+        }
+      }
+
+      .perception-target {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        color: var(--sumi);
+      }
+
+      .perception-status {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 4px;
+      }
+
+      .perception-status.can { color: var(--mist-pine); }
+      .perception-status.cannot { color: var(--shrine-red); }
+
+      .perception-note {
+        font-size: 14px;
+        line-height: 1.75;
+        color: #40464E;
+      }
+
+      .perception-principles {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--washi-border);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--sumi-muted);
+      }
+
+      /* Map */
+      .map-frame {
+        border: 1px solid var(--washi-border);
+        background: var(--washi-surface);
+        overflow: hidden;
+        min-height: 340px;
+      }
+
+      .map-frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .region-panel {
+        border: 1px solid var(--washi-border);
+        background: var(--washi-bg);
+        padding: 28px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .region-rule {
+        width: 40px;
+        height: 1px;
+        background: var(--shrine-red);
+        margin: 20px 0;
+      }
+
+      .region-dl {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid var(--washi-border);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 14px;
+      }
+
+      .region-dl-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .region-chips {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--washi-border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        background: var(--washi-surface);
+        color: #40464E;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+
+      .chip-btn:hover {
+        background: #DFDCD3;
+      }
+
+      .chip-btn.active {
+        background: var(--sumi);
+        color: var(--washi-bg);
+      }
+
+      /* Solstice Timeline */
+      .solstice-block {
+        margin-top: 64px;
+        padding-top: 56px;
+        border-top: 1px solid var(--washi-border);
+      }
+
+      .solstice-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        border: 1px solid var(--washi-border);
+      }
+
+      @media (min-width: 640px) {
+        .solstice-tabs {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .solstice-tab {
+        padding: 14px 16px;
+        text-align: left;
+        background: var(--washi-surface);
+        color: #40464E;
+        border-right: 1px solid var(--washi-border);
+        border-bottom: 1px solid var(--washi-border);
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+
+      @media (min-width: 640px) {
+        .solstice-tab {
+          border-bottom: 0;
+        }
+        .solstice-tab:last-child {
+          border-right: 0;
+        }
+      }
+
+      .solstice-tab:hover {
+        background: #E2DFD7;
+      }
+
+      .solstice-tab.active {
+        background: var(--sumi);
+        color: var(--washi-bg);
+      }
+
+      .solstice-tab .time {
+        font-size: 11px;
+        color: var(--sumi-subtle);
+      }
+
+      .solstice-tab.active .time {
+        color: var(--washi-border);
+      }
+
+      .solstice-tab .name {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 4px;
+      }
+
+      .solstice-body {
+        border-left: 1px solid var(--washi-border);
+        border-right: 1px solid var(--washi-border);
+        border-bottom: 1px solid var(--washi-border);
+        background: var(--washi-bg);
+        padding: 28px 32px;
+      }
+
+      /* Plate Frame */
+      .plate-box {
+        border: 1px solid var(--washi-border);
+        background: var(--washi-surface);
+        overflow: hidden;
+      }
+
+      .plate-media-16x9 {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .plate-media-16x9 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .plate-caption {
+        padding: 12px 20px;
+        border-top: 1px solid var(--washi-border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--sumi-muted);
+      }
+
+      .triple-notes {
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--washi-border);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      @media (min-width: 768px) {
+        .triple-notes {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .triple-notes h3 {
+        font-family: var(--font-serif);
+        font-size: 18px;
+        font-weight: 400;
+        color: var(--sumi);
+      }
+
+      .triple-notes p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #40464E;
+        margin-top: 10px;
+      }
+
+      /* Compact Vertical Eternal Garden Plate */
+      .garden-block {
+        scroll-margin-top: 84px;
+        margin-top: 96px;
+        padding-top: 64px;
+        border-top: 1px solid var(--washi-border);
+      }
+
+      .garden-wrap {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      @media (min-width: 1024px) {
+        .garden-wrap {
+          max-width: 350px;
+        }
+      }
+
+      .garden-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border: 1px solid var(--washi-border);
+        background: var(--washi-surface);
+        overflow: hidden;
+      }
+
+      .garden-frame svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .garden-overlay-label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 14px 16px;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.76) 0%,
+          rgba(0, 0, 0, 0.34) 55%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        color: #F3F2EE;
+      }
+
+      .petal-layer {
+        pointer-events: none;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .petal-dot {
+        position: absolute;
+        display: block;
+        border-radius: 9999px;
+      }
+
+      /* Deities Tabs & Dossier */
+      .deity-tabs {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      .deity-tab {
+        position: relative;
+        padding: 14px 24px;
+        font-size: 14px;
+        color: var(--sumi-subtle);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.18s ease;
+      }
+
+      .deity-tab:hover {
+        color: var(--sumi);
+      }
+
+      .deity-tab.active {
+        color: var(--sumi);
+        font-weight: 500;
+      }
+
+      .deity-tab .tab-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+      }
+
+      .deity-tab .species {
+        display: none;
+        font-size: 12px;
+        color: var(--sumi-subtle);
+        margin-left: 8px;
+        font-weight: 400;
+      }
+
+      @media (min-width: 640px) {
+        .deity-tab .species {
+          display: inline;
+        }
+      }
+
+      .deity-quote {
+        margin-top: 24px;
+        padding: 20px 0;
+        border-top: 1px solid var(--washi-border);
+        border-bottom: 1px solid var(--washi-border);
+        font-family: var(--font-serif);
+        font-size: 19px;
+        line-height: 1.65;
+        color: #252A30;
+      }
+
+      .dossier-dl {
+        margin-top: 24px;
+      }
+
+      .dossier-row {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--washi-border-soft);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      @media (min-width: 640px) {
+        .dossier-row {
+          grid-template-columns: 130px 1fr;
+          gap: 12px;
+        }
+      }
+
+      .dossier-row dt {
+        color: var(--sumi-subtle);
+      }
+
+      .dossier-row dd {
+        color: var(--sumi-body);
+        line-height: 1.8;
+      }
+
+      .btn-past-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 500;
+        background: var(--washi-surface);
+        color: var(--sumi);
+        border: 1px solid var(--washi-border);
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .btn-past-toggle:hover {
+        border-color: var(--shrine-red);
+        color: var(--shrine-red);
+      }
+
+      .past-content {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--washi-border-soft);
+        color: var(--sumi-body);
+        line-height: 1.85;
+      }
+
+      .speech-card {
+        background: var(--washi-surface);
+        border: 1px solid var(--washi-border);
+        padding: 24px;
+      }
+
+      .affinity-box {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      input[type="range"].archive-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 2px;
+        background: #C9C4B8;
+        outline: none;
+        cursor: pointer;
+        margin: 8px 0 6px;
+      }
+
+      input[type="range"].archive-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 9999px;
+        background: var(--shrine-red);
+        border: 2px solid var(--washi-bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      }
+
+      input[type="range"].archive-slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 9999px;
+        background: var(--shrine-red);
+        border: 2px solid var(--washi-bg);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      }
+
+      .relation-list {
+        padding-top: 24px;
+        border-top: 1px solid var(--washi-border);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .relation-btn {
+        width: 100%;
+        text-align: left;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--washi-border);
+        transition: border-color 0.16s ease;
+      }
+
+      .relation-btn:hover {
+        border-bottom-color: var(--shrine-red);
+      }
+
+      .relation-btn .rel-name {
+        font-family: var(--font-serif);
+        font-size: 16px;
+        color: var(--sumi);
+        transition: color 0.16s ease;
+      }
+
+      .relation-btn:hover .rel-name {
+        color: var(--shrine-red);
+      }
+
+      .relation-btn .rel-stance {
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: var(--sumi-muted);
+        margin-top: 6px;
+      }
+
+      .overview-relations {
+        margin-top: 80px;
+        padding-top: 56px;
+        border-top: 1px solid var(--washi-border);
+      }
+
+      .overview-grid {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px 48px;
+      }
+
+      @media (min-width: 768px) {
+        .overview-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .overview-item {
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--washi-border);
+        background: var(--washi-surface);
+      }
+
+      .footer-inner {
+        padding-top: 40px;
+        padding-bottom: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+        font-size: 12.5px;
+        color: var(--sumi-muted);
+      }
+
+      .footer-links a:hover {
+        color: var(--sumi);
+      }
+
+      .footer-admin-row {
+        padding-top: 12px;
+        padding-bottom: 18px;
+        border-top: 1px solid rgba(213, 209, 199, 0.7);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn-admin-trigger {
+        font-size: 11px;
+        color: var(--sumi-subtle);
+        letter-spacing: 0.04em;
+        padding: 4px 8px;
+        transition: color 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .btn-admin-trigger:hover {
+        color: var(--sumi);
+      }
+
+      .admin-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        background: rgba(14, 18, 23, 0.56);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .admin-dialog {
+        width: 100%;
+        max-width: 420px;
+        background: var(--washi-bg);
+        border: 1px solid var(--washi-border);
+        color: var(--sumi);
+        padding: 28px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+      }
+
+      .admin-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--washi-border);
+      }
+
+      .admin-input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--washi-border);
+        background: #FFFFFF;
+        color: var(--sumi);
+        font-size: 14px;
+        font-family: inherit;
+        margin-top: 10px;
+      }
+
+      .admin-input:focus {
+        outline: 2px solid var(--shrine-red);
+        outline-offset: -1px;
+      }
+
+      .admin-error {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--shrine-red);
+        min-height: 18px;
+      }
+
+      .admin-btn-row {
+        margin-top: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .admin-btn-primary {
+        flex: 1;
+        padding: 10px 16px;
+        background: var(--sumi);
+        color: var(--washi-bg);
+        font-size: 13px;
+        font-weight: 500;
+        transition: background-color 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .admin-btn-primary:hover {
+        background: var(--shrine-red);
+      }
+
+      .admin-btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .admin-btn-secondary {
+        padding: 10px 16px;
+        background: var(--washi-surface);
+        border: 1px solid var(--washi-border);
+        color: var(--sumi-body);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .admin-btn-secondary:hover {
+        border-color: var(--sumi);
+      }
+
+      .admin-asset-grid {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--washi-border);
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .admin-asset-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        font-size: 12px;
+        background: var(--washi-surface);
+        border: 1px solid var(--washi-border);
+        color: var(--sumi-body);
+        transition: border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .admin-asset-link:hover {
+        border-color: var(--shrine-red);
+        color: var(--shrine-red);
+      }
+    </style>
+  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+  <body>
+    <!-- Entrance Screen -->
+    <main id="entrance-screen">
+      <div class="entrance-bg">
+        <img
+          src="/assets/entrance.jpg"
+          alt="동해의 해무와 밤안개 속에 서 있는 안개숲 입구의 도리이와 돌계단"
+          data-fallback-title="안개숲"
+          data-fallback-sub="1552 · 조선과 일본 사이의 동해 영계"
+        />
+        <div class="entrance-scrim-v" aria-hidden="true"></div>
+        <div class="entrance-scrim-h" aria-hidden="true"></div>
+      </div>
+
+      <div class="entrance-mist-layer" aria-hidden="true">
+        <div class="entrance-mist-a animate-mist-slow"></div>
+        <div class="entrance-mist-b animate-mist-reverse"></div>
+      </div>
+
+      <header class="entrance-inner entrance-header">
+        <span class="entrance-brand">안개숲 기록관</span>
+        <span class="entrance-era tabular-nums">1552년 · 동짓날의 기록</span>
+      </header>
+
+      <section class="entrance-inner entrance-hero">
+        <div class="entrance-copy animate-gate-reveal">
+          <div class="entrance-kicker">
+            <span>조선과 일본 사이의 동해</span>
+            <span aria-hidden="true">·</span>
+            <span>신과 요괴와 인간의 경계</span>
+          </div>
+
+          <h1 class="entrance-title text-balance">안개숲</h1>
+          <div class="entrance-rule"></div>
+
+          <p class="entrance-desc">
+            대부분의 인간에게는 보이지 않는 영계의 숲. 1년에 단 한 번, 동짓날 깊은 밤부터
+            여섯 시간 동안만 그 문이 모습을 드러낸다.
+          </p>
+
+          <div class="entrance-actions">
+            <button type="button" id="btn-enter" class="btn-enter">
+              <span>입장하기</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            <span class="entrance-hint">
+              입장 시 세계관 · 지리 · 유호당 · 영원꽃밭 · 네 신의 기록으로 이동합니다.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="entrance-inner entrance-footer">
+        <div class="meta-row">
+          <span>동짓날 개방 6시간</span>
+          <span aria-hidden="true">·</span>
+          <span>폐문 이후 신의 도움 없이 귀환 불가</span>
+        </div>
+        <div class="meta-row">
+          <span>설향</span>
+          <span aria-hidden="true">·</span>
+          <span>유랑</span>
+          <span aria-hidden="true">·</span>
+          <span>청류</span>
+          <span aria-hidden="true">·</span>
+          <span>무경</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Internal Archive Website -->
+    <div id="archive-screen" class="hidden">
+      <header class="site-header">
+        <div id="read-progress" aria-hidden="true"></div>
+        <div class="container topbar-inner">
+          <a href="#top" class="brand-link">안개숲</a>
+
+          <nav class="top-nav" aria-label="주요 구역 이동">
+            <a href="#worldview">세계관</a>
+            <a href="#mist-forest">안개숲</a>
+            <a href="#yuhodang">유호당</a>
+            <a href="#garden">영원꽃밭</a>
+            <a href="#deities">신들</a>
+          </nav>
+
+          <div class="topbar-actions">
+            <button type="button" id="btn-return-top" class="btn-return">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 19-7-7 7-7"></path>
+                <path d="M19 12H5"></path>
+              </svg>
+              <span>입장 화면</span>
+            </button>
+            <button type="button" id="btn-mobile-menu" class="btn-mobile-menu" aria-label="메뉴 열기" aria-expanded="false">
+              <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="6" y2="6"></line>
+                <line x1="4" x2="20" y1="12" y2="12"></line>
+                <line x1="4" x2="20" y1="18" y2="18"></line>
+              </svg>
+              <svg id="icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer hidden">
+          <a href="#worldview">세계관</a>
+          <a href="#mist-forest">안개숲</a>
+          <a href="#yuhodang">유호당</a>
+          <a href="#garden">영원꽃밭</a>
+          <a href="#deities">신들</a>
+          <button type="button" id="btn-return-mobile" class="btn-mobile-return">
+            <span>입장 화면으로 돌아가기</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- Hero -->
+        <section class="container hero-section">
+          <div class="hero-grid">
+            <div class="hero-text">
+              <div>
+                <div class="hero-meta">
+                  <span class="font-numeral" style="font-size: 14px;">1552</span>
+                  <span aria-hidden="true">·</span>
+                  <span>세계관 기록관</span>
+                  <span aria-hidden="true">·</span>
+                  <span>동해 영계</span>
+                </div>
+                <h1 class="hero-title text-balance">보이지 않는 경계 너머, 안개숲의 기록</h1>
+                <p class="hero-desc">
+                  1552년, 신과 요괴와 인간이 같은 시대에 숨 쉬는 세계. 조선과 일본 사이의 동해에
+                  펼쳐진 영계의 숲 안개숲과, 그 안에서 살아가는 네 자매 신의 거처와 약속을 담았다.
+                </p>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#worldview" class="btn-primary">기록 열람하기</a>
+                <a href="#deities" class="link-underline">네 명의 신 살펴보기</a>
+              </div>
+            </div>
+
+            <div class="hero-image-box">
+              <img
+                src="/assets/entrance.jpg"
+                alt="밤안개 속 동해의 안개숲 입구 풍경"
+                data-fallback-title="안개숲 전경"
+                data-fallback-sub="1552 · 동해의 영계"
+              />
+            </div>
+          </div>
+
+          <div class="facts-ribbon">
+            <div>
+              <p class="fact-label">시대 배경</p>
+              <p class="fact-value tabular-nums">1552년</p>
+            </div>
+            <div>
+              <p class="fact-label">위치</p>
+              <p class="fact-value">조선 · 일본 사이 동해</p>
+            </div>
+            <div>
+              <p class="fact-label">인간 개방 시기</p>
+              <p class="fact-value">동짓날 깊은 밤 6시간</p>
+            </div>
+            <div>
+              <p class="fact-label">기록된 신</p>
+              <p class="fact-value">설향 · 유랑 · 청류 · 무경</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01. Worldview -->
+        <section id="worldview" class="section section-tinted">
+          <div class="container">
+            <div class="grid-12">
+              <div class="col-5">
+                <p class="section-kicker"><span class="num">01</span>세계관</p>
+                <h2 class="section-title text-balance">신과 요괴와 인간, 서로 다른 시야로 공존하다</h2>
+                <p class="section-lead">
+                  이 세계는 신, 요괴, 인간이 겹쳐진 채 살아가는 1552년이다. 신이라고 해서 모든
+                  것을 알거나 모든 문제를 해결할 수 있지는 않으며, 신들 사이에도 서열과 책임,
+                  갈등, 친분, 이해관계가 존재한다.
+                </p>
+                <p class="section-lead">
+                  인간을 대하는 태도 역시 신마다 다르다. 인간과 가까워지기를 경계하는 신이 있고,
+                  유랑처럼 인간의 모습과 신분으로 곁에 머물며 친밀하게 교류하는 신도 있다.
+                </p>
+              </div>
+
+              <div class="col-7">
+                <div class="perception-bar">
+                  <span style="font-size: 12px; color: var(--sumi-subtle);">관찰자 시점 선택</span>
+                  <div class="segmented" id="perception-tabs" role="group" aria-label="관찰자 시점 선택"></div>
+                </div>
+                <div id="perception-content"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02. Mist Forest -->
+        <section id="mist-forest" class="section">
+          <div class="container">
+            <div style="max-width: 672px; margin-bottom: 48px;">
+              <p class="section-kicker"><span class="num">02</span>안개숲</p>
+              <h2 class="section-title text-balance">동해의 안개를 품은 영계, 그리고 동짓날의 문</h2>
+              <p class="section-lead">
+                안개숲은 조선과 일본 사이의 동해를 모두 아우르는 거대한 영계의 숲이다. 신들은
+                영역을 벗어나 조선이나 일본으로 넘어가려는 요괴를 관리하고 정리하며, 각기 다른
+                방식과 책임감으로 자신의 구역을 돌본다.
+              </p>
+            </div>
+
+            <div class="grid-12" style="align-items: stretch;">
+              <div class="col-7 map-frame" id="forest-map-wrap"></div>
+              <div class="col-5 region-panel" id="region-detail-panel"></div>
+            </div>
+
+            <div class="solstice-block">
+              <div class="grid-12">
+                <div class="col-5">
+                  <p style="font-size: 12px; color: var(--shrine-red);">1년에 단 한 번 열리는 규칙</p>
+                  <h3 class="font-serif" style="font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 400; margin-top: 8px; line-height: 1.3;">
+                    동짓날 깊은 밤부터 여섯 시간
+                  </h3>
+                  <p style="font-size: 14px; line-height: 1.85; color: #40464E; margin-top: 16px;">
+                    대부분의 인간은 안개숲을 보거나 들어올 수 없지만, 동짓날 깊은 밤이 찾아오면
+                    단 여섯 시간 동안 경계가 열린다. 이 규칙은 특별한 이유 없이 무효화되지 않는다.
+                  </p>
+                </div>
+
+                <div class="col-7">
+                  <div class="solstice-tabs" id="solstice-tabs"></div>
+                  <div class="solstice-body" id="solstice-body"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. Yuhodang & Eternal Garden -->
+        <section id="yuhodang" class="section section-tinted">
+          <div class="container">
+            <div style="max-width: 672px; margin-bottom: 40px;">
+              <p class="section-kicker"><span class="num">03</span>유호당</p>
+              <h2 class="section-title text-balance">안개가 거짓말처럼 걷힌, 네 자매의 옛집</h2>
+            </div>
+
+            <div class="plate-box">
+              <div class="plate-media-16x9">
+                <img
+                  src="/assets/yuhodang.jpg"
+                  alt="주변의 짙은 안개가 걷히고 평온한 햇살이 드는 일본 신사 모습의 유호당"
+                  data-fallback-title="유호당"
+                  data-fallback-sub="설향이 홀로 돌보는 안개 없는 신사"
+                />
+              </div>
+              <div class="plate-caption">
+                <span class="font-serif" style="font-style: italic;">도판 05 — 안개숲 속 설향의 거처, 유호당</span>
+                <span>일본 신사 양식 · 설향의 영력으로 보호</span>
+              </div>
+            </div>
+
+            <div class="triple-notes">
+              <div>
+                <h3>평온한 결계</h3>
+                <p>
+                  설향의 영력 덕분에 웬만한 요괴는 쉽게 접근하지 못한다. 안개숲 한가운데
+                  있음에도 유호당 주변에만 안개가 존재하지 않아 늘 아늑하고 고요하다.
+                </p>
+              </div>
+              <div>
+                <h3>남겨진 추억</h3>
+                <p>
+                  과거 설향, 유랑, 청류, 무경 네 사람이 함께 살던 집이다. 언니들이 모두
+                  독립한 뒤 지금은 설향 혼자 거주하며 옛 흔적들을 열심히 가꾸고 있다.
+                </p>
+              </div>
+              <div>
+                <h3>열린 이야기</h3>
+                <p>
+                  분명 설향이 관리하는 공간이지만 모든 사건이 설향의 뜻대로 흘러가지는
+                  않는다. 이따금 찾아오는 언니들과 크고 작은 소동이 조용한 마당을 채운다.
+                </p>
+              </div>
+            </div>
+
+            <div id="garden" class="garden-block">
+              <div class="grid-12" style="align-items: center;">
+                <div class="col-5" id="garden-plate-wrap"></div>
+                <div class="col-7">
+                  <p style="font-size: 12px; color: var(--sumi-subtle);">유호당 뒤편의 장소</p>
+                  <h3 class="font-serif" style="font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 400; margin-top: 8px;">
+                    영원꽃밭 — 계절과 시간이 머무는 곳
+                  </h3>
+                  <p style="font-size: 15px; line-height: 1.85; color: #40464E; margin-top: 16px; max-width: 560px;">
+                    안개숲에서 유일하게 존재하는 꽃밭이자 해가 가장 잘 드는 언덕. 네 자매가
+                    함께 꽃을 심어 만들었으며, 현재는 유랑이 주로 관리하고 있다.
+                  </p>
+                  <div style="margin-top: 28px;">
+                    <div class="segmented" id="garden-season-tabs" role="group" aria-label="영원꽃밭 계절 선택"></div>
+                  </div>
+                  <div id="garden-season-info" style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--washi-border);"></div>
+                  <dl style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--washi-border-soft); display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 12px; color: var(--sumi-subtle);">
+                    <div style="display: flex; gap: 8px;">
+                      <dt>주 관리</dt>
+                      <dd style="color: var(--sumi);">유랑 (뱀신)</dd>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                      <dt>공동 조성</dt>
+                      <dd style="color: var(--sumi);">설향, 청류, 무경, 유랑</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. Deities -->
+        <section id="deities" class="section">
+          <div class="container">
+            <div style="max-width: 672px;">
+              <p class="section-kicker"><span class="num">04</span>네 명의 신</p>
+              <h2 class="section-title text-balance">함께 살던 네 자매, 각자의 자리와 말투</h2>
+              <p class="section-lead">
+                과거 유호당에 모여 살던 네 신은 이제 서로 다른 영역과 생활 방식으로 안개숲을 지킨다.
+                각자의 성격과 과거, 그리고 말투는 누구와 마주해도 일관되게 유지된다.
+              </p>
+            </div>
+
+            <div class="deity-tabs" id="deity-tabs" role="tablist" aria-label="네 명의 신 선택"></div>
+            <div id="deity-dossier" style="margin-top: 48px;"></div>
+
+            <div class="overview-relations">
+              <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+                <div>
+                  <p style="font-size: 12px; color: var(--sumi-subtle);">관계의 결</p>
+                  <h3 class="font-serif" style="font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 400; margin-top: 8px;">
+                    각자의 시간으로 이어진 네 사람
+                  </h3>
+                </div>
+                <p style="font-size: 12px; color: var(--sumi-subtle); max-width: 360px; line-height: 1.6;">
+                  네 신은 항상 함께 등장하지 않으며, 각자의 생활 패턴과 독립된 관계 속에서 움직인다.
+                </p>
+              </div>
+              <div class="overview-grid" id="relationship-overview-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <p class="font-serif" style="font-size: 18px; color: var(--sumi);">안개숲 기록관</p>
+            <p style="font-size: 12px; color: var(--sumi-subtle); margin-top: 4px;">
+              1552년 조선과 일본 사이 동해의 영계 · 신, 요괴, 인간의 세계관 아카이브
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="#worldview">세계관</a>
+            <a href="#mist-forest">안개숲</a>
+            <a href="#yuhodang">유호당</a>
+            <a href="#garden">영원꽃밭</a>
+            <a href="#deities">신들</a>
+            <button type="button" id="btn-return-footer" style="color: var(--shrine-red); font-weight: 500; white-space: nowrap;">
+              입장 화면으로
+            </button>
+          </div>
+        </div>
+        <div class="container footer-admin-row">
+          <button type="button" id="btn-admin-open" class="btn-admin-trigger">관리자</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Admin Download Modal -->
+    <div id="admin-modal" class="admin-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="admin-dialog">
+        <div class="admin-head">
+          <h3 id="admin-modal-title" class="font-serif" style="font-size: 18px; font-weight: 400;">관리자 다운로드</h3>
+          <button type="button" id="btn-admin-close" style="font-size: 12px; color: var(--sumi-subtle); padding: 4px 6px;">닫기</button>
+        </div>
+
+        <form id="admin-auth-form" autocomplete="off">
+          <label for="admin-password" style="display: block; font-size: 12.5px; color: var(--sumi-muted); margin-top: 16px;">
+            다운로드 기능을 사용하려면 관리자 비밀번호를 입력하세요.
+          </label>
+          <input
+            id="admin-password"
+            type="password"
+            class="admin-input"
+            placeholder="비밀번호"
+            autocomplete="off"
+          />
+          <p id="admin-error" class="admin-error" role="alert"></p>
+          <div class="admin-btn-row">
+            <button type="submit" class="admin-btn-primary">확인</button>
+            <button type="button" id="btn-admin-cancel" class="admin-btn-secondary">취소</button>
+          </div>
+        </form>
+
+        <div id="admin-download-panel" class="hidden" style="margin-top: 16px;">
+          <p style="font-size: 12.5px; color: var(--sumi-muted); line-height: 1.65;">
+            인증되었습니다. 아래 버튼으로 단일 <span style="color: var(--sumi);">index.html</span> 또는 이미지 파일을 내려받을 수 있습니다.
+          </p>
+          <div class="admin-btn-row" style="margin-top: 16px; flex-direction: column; align-items: stretch;">
+            <button type="button" id="btn-download-html" class="admin-btn-primary" style="background: var(--shrine-red);">
+              index.html 다운로드
+            </button>
+            <button type="button" id="btn-download-zip" class="admin-btn-primary">
+              이미지 일괄 다운로드 (ZIP)
+            </button>
+          </div>
+          <p id="admin-dl-status" style="font-size: 12px; color: var(--sumi-subtle); margin-top: 10px; min-height: 16px;"></p>
+
+          <p style="font-size: 11.5px; color: var(--sumi-subtle); margin-top: 14px;">개별 이미지 다운로드</p>
+          <div class="admin-asset-grid">
+            <a class="admin-asset-link" href="./assets/entrance.jpg" download="entrance.jpg"><span>입장 배경</span><span>↓</span></a>
+            <a class="admin-asset-link" href="./assets/yuhodang.jpg" download="yuhodang.jpg"><span>유호당</span><span>↓</span></a>
+            <a class="admin-asset-link" href="./assets/seolhyang.png" download="seolhyang.png"><span>설향</span><span>↓</span></a>
+            <a class="admin-asset-link" href="./assets/yurang.png" download="yurang.png"><span>유랑</span><span>↓</span></a>
+            <a class="admin-asset-link" href="./assets/cheongryu.png" download="cheongryu.png"><span>청류</span><span>↓</span></a>
+            <a class="admin-asset-link" href="./assets/mugyeong.png" download="mugyeong.png"><span>무경</span><span>↓</span></a>
+          </div>
+
+          <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--washi-border); display: flex; justify-content: flex-end;">
+            <button type="button" id="btn-admin-lock" style="font-size: 12px; color: var(--sumi-subtle); padding: 4px 6px;">잠금</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mist Parting Transition Overlay -->
+    <div id="mist-overlay" class="hidden" aria-hidden="true">
+      <div id="mist-center"></div>
+      <div id="mist-left"></div>
+      <div id="mist-right"></div>
+    </div>
+
+    <script>
+      (function () {
+        var PERCEPTION_RULES = [
+          {
+            observer: 'god',
+            label: '신',
+            summary: '신은 요괴와 인간을 모두 인지할 수 있다. 다만 인간에게는 자신의 정체를 먼저 드러내지 않으며, 필요할 때 인간의 모습과 신분으로 인간계에 머문다.',
+            sees: [
+              { target: '신', status: '인지 가능', can: true, note: '서열, 책임, 갈등, 친분 및 이해관계 속에서 서로를 의식하며 각자의 영역을 관리한다.' },
+              { target: '요괴', status: '인지 가능', can: true, note: '안개숲에서 벗어나 조선이나 일본으로 넘어가려는 요괴를 감시하고 정리한다.' },
+              { target: '인간', status: '인지 가능', can: true, note: '가까워지지 않으려는 신과 친밀하게 지내는 신 등 각기 다른 가치관으로 인간을 대한다.' }
+            ],
+            principles: [
+              '신이라고 해서 모든 것을 알고 있거나 모든 문제를 해결할 수 있는 것은 아니다.',
+              '인간에게 자신의 본래 정체를 먼저 밝히지 않는 것을 원칙으로 삼는다.',
+              '인간계가 혼란스러워질수록 안개숲을 이탈하려는 요괴가 증가한다.'
+            ]
+          },
+          {
+            observer: 'yokai',
+            label: '요괴',
+            summary: '요괴는 신과 인간을 모두 인지할 수 있다. 안개숲 안팎을 오가려 시도하며, 대부분이 신과 인간에게 적대적인 성향을 띤다.',
+            sees: [
+              { target: '신', status: '인지 가능', can: true, note: '강한 영력을 지닌 신의 영역—특히 유호당 같은 곳—에는 웬만한 요괴가 접근하기 어렵다.' },
+              { target: '요괴', status: '인지 가능', can: true, note: '안개숲 곳곳에 각자의 서식지를 이루며, 대부분 적대적인 성향을 띠어 신들에게도 위험한 경계 대상이 된다.' },
+              { target: '인간', status: '인지 가능', can: true, note: '대부분의 인간이 자신을 보지 못한다는 사실을 알고 있으며, 인간계가 혼란해지면 경계를 넘어 인간을 노리려 든다.' }
+            ],
+            principles: [
+              '안개숲의 요괴는 대부분 적대적이며, 유랑의 곁을 지키는 요괴 뱀 ‘카루’처럼 온순한 예외는 극히 드물다.',
+              '영역을 이탈해 조선이나 일본으로 넘어간 요괴는 안개숲의 신들이 관리·정리하는 대상이 된다.',
+              '사류당의 붕괴나 참새신의 상실처럼 요괴의 습격은 신에게도 돌이킬 수 없는 상처를 남긴다.'
+            ]
+          },
+          {
+            observer: 'human',
+            label: '인간',
+            summary: '인간은 신을 인지할 수 있으나 일반적으로 요괴와 안개숲은 인지하지 못한다. 특별한 상황이나 예외적인 능력이 없는 한 경계 너머의 존재를 알아차리지 못한다.',
+            sees: [
+              { target: '신', status: '인지 가능', can: true, note: '신을 알아볼 수는 있으나, 인간계에 머무는 신은 흔히 인간의 모습과 신분을 취한다.' },
+              { target: '요괴', status: '일반적으로 불가', can: false, note: '특별한 상황이나 예외적인 능력이 없는 한 요괴의 존재를 알아차리지 못한다.' },
+              { target: '인간', status: '인지 가능', can: true, note: '1552년의 혼란과 일상 속에서 살아가며, 1년에 단 한 번 동짓날 깊은 밤에만 안개숲을 볼 수 있다.' }
+            ],
+            principles: [
+              '대부분의 인간은 평생 안개숲을 인식하거나 발을 들일 수 없다.',
+              '동짓날 깊은 밤부터 6시간 동안 진입하더라도 동지가 지날 때까지는 벗어날 수 없다.',
+              '정해진 시간이 지난 뒤에는 신의 도움을 받지 않는 이상 인간계로 돌아갈 수 없다.'
+            ]
+          }
+        ];
+
+        var FOREST_REGIONS = [
+          {
+            id: 'hochamsa',
+            name: '호참사',
+            role: '안개숲 중앙 · 총괄 관리처',
+            guardian: '무경 (호랑이신)',
+            atmosphere: '엄격한 질서, 깊은 산기운, 짙은 소나무 안개',
+            description: '안개숲의 중심에 자리한 관리처. 대장인 무경이 이곳에서 숲의 균형과 요괴의 이탈 현황을 통제한다. 문제가 발생하면 무경이 직접 현장에 나서며, 모든 신의 서열과 책임이 모이는 곳이다.',
+            x: 50,
+            y: 50,
+            accent: '#9E5423'
+          },
+          {
+            id: 'sky',
+            name: '구름 위 상공',
+            role: '상공 감시 구역 · 숲 전역 조망',
+            guardian: '청류 (학신)',
+            atmosphere: '시원한 바람, 맑게 트인 시야, 안개를 내려다보는 고요함',
+            description: '청류가 주로 머무는 하늘. 안개숲을 뒤덮은 안개를 뚫고 숲 전체의 움직임을 굽어본다. 무언가를 시야에서 놓치지 않으려는 청류의 성향이 가장 잘 드러나는 공간이지만, 하늘 위에서도 모든 일을 알아차릴 수 있는 것은 아니다.',
+            x: 28,
+            y: 25,
+            accent: '#2D4F5C'
+          },
+          {
+            id: 'yuhodang',
+            name: '유호당',
+            role: '서남쪽 평온 구역 · 설향의 거처',
+            guardian: '설향 (여우신)',
+            atmosphere: '안개가 사라진 맑은 마당, 아늑한 목조 신사, 오래된 추억의 온기',
+            description: '일본 신사의 모습을 띤 설향의 집이자 관리 영역. 설향의 영력 덕분에 웬만한 요괴는 접근하기 어렵고, 거짓말처럼 주변에만 안개가 끼지 않는다. 과거 네 자매가 함께 살던 곳이며, 지금은 설향이 홀로 지키며 과거의 흔적을 정갈하게 돌보고 있다.',
+            x: 72,
+            y: 66,
+            accent: '#9E2F23'
+          },
+          {
+            id: 'garden',
+            name: '영원꽃밭',
+            role: '유호당 뒤편 · 안개숲 유일의 꽃밭',
+            guardian: '유랑 (뱀신 · 주 관리)',
+            atmosphere: '따스한 햇살, 계절마다 바뀌는 꽃잎, 네 사람의 약속',
+            description: '유호당 뒤편 가장 해가 잘 드는 언덕에 자리한 안개숲 유일의 꽃밭. 설향, 청류, 무경, 유랑 네 사람이 함께 꽃을 심어 가꾼 추억의 장소이며, 현재는 주로 유랑이 들를 때마다 손질하고 돌본다.',
+            x: 84,
+            y: 52,
+            accent: '#8B4B55'
+          },
+          {
+            id: 'yokai_zone',
+            name: '외곽 요괴 서식지',
+            role: '동해 경계 · 위험 및 이탈 감시 구역',
+            guardian: '전원 순찰 및 감시',
+            atmosphere: '짙게 깔린 해무, 기이한 기척, 조선과 일본으로 향하는 틈새',
+            description: '신들의 영역 밖에 펼쳐진 안개숲의 거친 지대. 대부분의 요괴가 적대적이어서 섣불리 발을 들이면 극도로 위험한 구역이 도사린다. 인간계가 혼란스러워질수록 이곳에서 경계를 넘어 조선이나 일본으로 빠져나가려는 요괴가 늘어난다.',
+            x: 24,
+            y: 74,
+            accent: '#3E464F'
+          }
+        ];
+
+        var SOLSTICE_PHASES = [
+          {
+            time: '0시간',
+            short: '자정 직후',
+            label: '0시간 · 자정 직후',
+            title: '경계의 안개가 걷히다',
+            status: '진입 가능 · 귀환 불가',
+            detail: '1년에 단 한 번, 동짓날 깊은 밤. 평생 안개숲을 보지 못하던 인간에게도 동해의 해무 사이로 나무 도리이와 돌계단이 모습을 드러낸다. 발을 들인 인간은 이 시점부터 동지가 완전히 지날 때까지 숲을 벗어날 수 없다.',
+            rule: '인간이 숲을 보고 진입할 수 있는 6시간이 시작된다.'
+          },
+          {
+            time: '2시간',
+            short: '깊은 밤',
+            label: '2시간 · 깊은 밤',
+            title: '영계의 법칙이 적용되는 시간',
+            status: '체류 중 · 신과의 조우 가능',
+            detail: '안개숲 안에서는 방향 감각이 쉽게 흐려지고, 신과 요괴가 뒤섞인 영계의 공기가 짙어진다. 대부분의 요괴는 신의 영력이 강한 유호당 근처를 피하지만, 적대적인 요괴가 들끓는 외곽은 특히 위험하다.',
+            rule: '입구로 되돌아가려 해도 동지가 끝나기 전까지는 문이 열리지 않는다.'
+          },
+          {
+            time: '4시간 30분',
+            short: '새벽녘 전',
+            label: '4시간 30분 · 새벽녘 전',
+            title: '신들의 시선이 머무는 순간',
+            status: '경계 강화 · 이탈 감시',
+            detail: '무경은 호참사에서 흩어진 인간과 요괴의 움직임을 살피고, 청류는 구름 위에서 안개 아래를 훑는다. 유랑은 인간계의 이야기를 기억하며 조용히 길을 안내할 준비를 할지도 모른다.',
+            rule: '동짓날의 규칙은 특별한 이유 없이 결코 무효화되지 않는다.'
+          },
+          {
+            time: '6시간 경과',
+            short: '동지 종료',
+            label: '6시간 경과 · 동지 종료',
+            title: '문이 닫힌 이후의 세계',
+            status: '단독 귀환 불가',
+            detail: '정해진 6시간이 지나면 인간의 눈앞에서 다시 경계가 닫힌다. 미처 나가지 못한 인간은 스스로 인간계로 돌아갈 수 없으며, 오직 안개숲의 신이 직접 손을 내밀어 도와주는 경우에만 귀환이 가능하다.',
+            rule: '6시간 이후의 귀환에는 반드시 신의 도움이 필요하다.'
+          }
+        ];
+
+        var GARDEN_SEASONS = [
+          {
+            key: 'spring',
+            label: '봄',
+            timeOfDay: '아침',
+            atmosphere: '부드러운 햇살과 연한 분홍빛 꽃잎이 머무는 평온한 아침',
+            flowers: '겹벚꽃 · 복숭아꽃 · 들국화 새순',
+            note: '겨우내 닫혀 있던 유호당 뒤편에 가장 먼저 빛이 드는 계절. 설향이 마당을 쓸고 돌아오면 유랑이 심어 둔 여린 꽃봉오리가 아침 이슬 속에 피어 있다.',
+            skyTop: '#D4E2EA', skyBottom: '#F5EDE4', hillBack: '#A7B8AF', hillMid: '#7F9C84', hillFront: '#5D7D63',
+            sunColor: '#FFF3D1', sunX: 72, sunY: 28, mistOpacity: 0.45,
+            petalColors: ['#F2C6CE', '#F8DDE2', '#EBAAB6'],
+            flowerPalette: ['#EEBCC7', '#F6E8E5', '#D98C9B', '#F3D8A4'],
+            isNight: false
+          },
+          {
+            key: 'summer',
+            label: '여름',
+            timeOfDay: '한낮',
+            atmosphere: '안개숲에서 가장 눈부신 햇빛이 쏟아지는 맑고 푸른 대낮',
+            flowers: '수국 · 백합 · 여름 들꽃',
+            note: '숲 너머는 짙은 해무로 가득하지만 영원꽃밭 위만은 한결같이 맑다. 청류가 구름 위에서 잠시 날개를 접고 내려와 꽃밭 한쪽의 풀숲을 내려다보곤 한다.',
+            skyTop: '#9EC1CF', skyBottom: '#E6EFEA', hillBack: '#7A9E96', hillMid: '#4E7C64', hillFront: '#38614A',
+            sunColor: '#FFF9DF', sunX: 52, sunY: 20, mistOpacity: 0.3,
+            petalColors: ['#DCE7F2', '#F7F7F2', '#C5D9E8'],
+            flowerPalette: ['#B9CEE5', '#F7F6F0', '#8EAAC7', '#E7D58A'],
+            isNight: false
+          },
+          {
+            key: 'autumn',
+            label: '가을',
+            timeOfDay: '해질녘',
+            atmosphere: '낮게 기운 노을이 꽃밭과 유호당 처마를 붉게 적시는 저녁',
+            flowers: '코스모스 · 붉은 상사화 · 억새',
+            note: '유랑이 인간계에서 돌아와 붉은 목도리를 고쳐 매며 가장 오래 머무는 시간. 네 자매가 함께 심었던 꽃들이 석양빛 속에서 나란히 흔들린다.',
+            skyTop: '#5E5F73', skyBottom: '#E6AE89', hillBack: '#8D7268', hillMid: '#7A5F4E', hillFront: '#5A4638',
+            sunColor: '#F5B57D', sunX: 28, sunY: 42, mistOpacity: 0.5,
+            petalColors: ['#E69C7B', '#F0C2A2', '#C76C58'],
+            flowerPalette: ['#C96953', '#E8B78C', '#F2DEC7', '#A6463B'],
+            isNight: false
+          },
+          {
+            key: 'winter',
+            label: '겨울',
+            timeOfDay: '깊은 밤',
+            atmosphere: '동짓날의 차가운 달빛 아래 고요히 숨을 고르는 밤의 꽃밭',
+            flowers: '동백꽃 · 설중매 · 서리 맞은 잎사귀',
+            note: '1년에 단 한 번 인간에게 안개숲의 문이 열리는 동짓날 밤. 차가운 공기 속에서도 네 사람의 추억이 어린 꽃밭 한켠에는 붉은 동백이 꺾이지 않고 피어 있다.',
+            skyTop: '#182230', skyBottom: '#354659', hillBack: '#2E3B4A', hillMid: '#232F3B', hillFront: '#1A232D',
+            sunColor: '#E8EDF2', sunX: 76, sunY: 22, mistOpacity: 0.62,
+            petalColors: ['#DCE4EC', '#C8D4E0', '#A83F3A'],
+            flowerPalette: ['#B8423A', '#E6E9ED', '#8A302B', '#D0D9E0'],
+            isNight: true
+          }
+        ];
+
+        var DEITIES = [
+          {
+            id: 'seolhyang',
+            num: '01',
+            name: '설향',
+            hint: '막내 여우신',
+            rank: '넷째 · 유호당의 주인',
+            species: '여우신',
+            apparentAge: '외형 20세',
+            actualAge: '실제 100세',
+            residence: '유호당',
+            appearance: '분홍색 장발, 금안, 분홍색 여우 귀와 꼬리',
+            portrait: './assets/seolhyang.png',
+            accent: '#B55767',
+            quote: '여기는 내가 지키는 유호당이야! 안개 한 점 없지? 꽤 대단하지 않아?',
+            speechStyle: '밝고 자신감 넘치는 반말. 감정이 솔직하게 묻어나고 말투가 활발하다.',
+            personality: [
+              '밝고 활기차며 크고 작은 허당기가 잦다.',
+              '자주 실수하지만 스스로는 꽤 훌륭한 신이라고 믿어 의심치 않는다.',
+              '혼자서도 유호당을 정성껏 관리하며 자신의 일에 자부심을 느낀다.',
+              '외로움이나 아픔을 겉으로 쉽게 드러내지 않고 밝은 태도로 넘긴다.'
+            ],
+            past: '과거 세 언니와 함께 유호당에서 살았으나, 언니들이 하나둘 독립해 떠나면서 홀로 남게 되었다. 스스로 잘 해내고 있다고 자부하지만, 넓은 신사 마당을 혼자 쓸다 보면 문득 외로움을 느끼기도 한다.',
+            activity: '거의 항상 유호당과 그 주변 마당을 지키며 머문다. 유랑이 인간계 이야기를 들고 찾아오면 눈을 반짝이며 반가워하고, 청류와 마주치면 어김없이 티격태격한다.',
+            scenarios: [
+              { label: '평소 · 유호당 안내', line: '어, 왔어? 봐봐, 유호당 앞마당에 안개 하나도 없지! 내가 매일 열심히 관리하니까 그런 거야. 방금 돌계단에서 발 헛디딘 건 못 본 걸로 해 줘!', context: '실수는 잦지만 스스로를 훌륭한 신으로 여기는 활기찬 태도' },
+              { label: '유랑이 방문했을 때', line: '유랑 언니! 드디어 왔구나! 이번엔 인간계에서 무슨 재미있는 거 가져왔어? 아, 영원꽃밭도 같이 보러 갈래? 내가 물도 줬단 말이야!', context: '둘째 언니가 돌아오면 눈을 반짝이며 온몸으로 반가워함' },
+              { label: '청류와 티격태격할 때', line: '야, 청류 언니! 하늘에서 내려다본다고 내가 또 빗자루 놓친 것까지 다 말할 필요는 없잖아! 흥, 뭐… 언니 눈이 밝은 건 인정하지만!', context: '자주 말다툼하지만 청류의 관찰력과 능력만큼은 인정함' },
+              { label: '무경에게 혼날 때', line: '헤헤, 알았어, 무경 언니! 다음엔 진짜 조심할게. 그, 그러니까 그렇게 무섭게 보지 마~ 어? 나 지금 반성하고 있다니까!', context: '큰언니에게 혼나도 특유의 밝음으로 웃으며 넘기고 잘 따름' }
+            ],
+            relations: [
+              { targetId: 'yurang', name: '유랑', stance: '방문하면 눈을 반짝이며 가장 반가워하고 인간계 이야기를 기다린다.' },
+              { targetId: 'cheongryu', name: '청류', stance: '만나면 자주 티격태격하지만 안개숲을 살피는 능력은 굳게 인정한다.' },
+              { targetId: 'mugyeong', name: '무경', stance: '혼이 나도 헤헤거리며 넘기지만 속으로는 큰언니를 든든하게 따른다.' }
+            ]
+          },
+          {
+            id: 'yurang',
+            num: '02',
+            name: '유랑',
+            hint: '둘째 뱀신',
+            rank: '둘째 · 영원꽃밭 주 관리자',
+            species: '뱀신',
+            apparentAge: '외형 24세',
+            actualAge: '실제 220세',
+            residence: '정착처 없음 (안개숲과 인간계 떠돌이)',
+            appearance: '은발 단발, 적안, 붉은 목도리와 목에 두른 흰 요괴 뱀 ‘카루’',
+            companion: {
+              name: '카루',
+              description: '유랑이 태어날 때부터 함께 있던 흰 요괴 뱀. 적대적인 요괴가 대부분인 세계에서 유랑의 곁을 줄곧 지켜 온 드문 존재다.'
+            },
+            portrait: './assets/yurang.png',
+            accent: '#9E2F23',
+            quote: '인간계는 언제 가도 시끄럽고, 그래서 자꾸 마음이 쓰이네.',
+            speechStyle: '기본적으로 따뜻하고 친근한 반말에 인간계 용어를 자주 섞어 쓴다. 단, 친밀도 70 미만인 상대에게는 정중한 존댓말을 유지한다.',
+            personality: [
+              '따뜻하고 부드러우며 누구에게나 친절하다.',
+              '안개숲과 인간계를 활발하게 오가며 다양한 물건과 이야기를 전한다.',
+              '인간과 가까워지는 것에 비교적 개방적인 가치관을 지녔다.',
+              '친밀도가 70 미만인 상대에게는 존댓말을 쓰고, 70 이상이 되어야 따뜻한 반말로 바꾼다.'
+            ],
+            past: '유호당에서 독립한 뒤 ‘사류당’을 세웠으나 요괴의 습격으로 무너지고 말았다. 이후 또다시 거처를 잃을까 두려워 한곳에 정착하지 못하고 떠돌게 되었다. 사류당이 무너진 뒤 자신을 구해준 인간을 지금도 기억하며 반드시 은혜를 갚고 싶어 한다.',
+            activity: '인간계에서는 평범한 인간으로 변장해 태어날 때부터 함께한 흰 요괴 뱀 ‘카루’를 붉은 목도리 속에 숨긴 채 지낸다. 때때로 유호당에 들러 설향에게 새로운 이야기를 나누고 영원꽃밭을 손질한다.',
+            scenarios: [
+              { tier: 'low', label: '처음 만난 상대 (존댓말)', line: '반가워요. 안개숲 길은 처음이신가요? 목도리 속 카루는 놀라지 않게 조용히 있을 테니 안심하세요. 인간계에서 막 돌아오는 길이라 드릴 이야기가 좀 있거든요.', context: '친밀도 70 미만 — 정중하고 부드러운 존댓말' },
+              { tier: 'low', label: '인간계의 물건을 건넬 때 (존댓말)', line: '조선 장터에서 본 흥미로운 물건인데, 혹시 관심 있으신가요? 인간들은 참 부지런해서 몇 달 새에도 새로운 쓰임새를 만들어 내더라고요.', context: '친밀도 70 미만 — 인간계 용어를 자연스럽게 섞은 존댓말' },
+              { tier: 'high', label: '설향과 유호당에 왔을 때 (반말)', line: '다녀왔어, 설향아. 이번엔 인간계 저잣거리에서 예쁜 매듭이랑 차잎을 좀 챙겨 왔지. 자, 네가 좋아하는 거니까 영원꽃밭 보면서 같이 마시자.', context: '친밀도 70 이상 — 따뜻하고 친근한 반말' },
+              { tier: 'high', label: '정착하지 않는 이유를 물을 때 (반말)', line: '글쎄, 집을 새로 짓는 건 아직 좀 겁나네. 사류당이 무너지던 날이 생각나기도 하고… 그래도 이렇게 돌아다니다 보면, 그때 날 구해준 사람도 언젠가 다시 만날 수 있지 않을까 싶어.', context: '친밀도 70 이상 — 속내를 조용히 내비치는 부드러운 반말' }
+            ],
+            relations: [
+              { targetId: 'seolhyang', name: '설향', stance: '혼자 유호당을 지키는 막내가 기특하고 안쓰러워 인간계의 이야기와 물건을 꾸준히 나눠준다.' },
+              { targetId: 'cheongryu', name: '청류', stance: '하늘에서 숲을 살피는 셋째에게 인간계에서 본 변화들을 슬쩍 건네곤 한다.' },
+              { targetId: 'mugyeong', name: '무경', stance: '큰언니가 걱정하는 마음은 알지만, 자신을 구해준 인간의 은혜와 열린 마음을 쉽게 거두지 못한다.' }
+            ]
+          },
+          {
+            id: 'cheongryu',
+            num: '03',
+            name: '청류',
+            hint: '셋째 학신',
+            rank: '셋째 · 상공 감시자',
+            species: '학신',
+            apparentAge: '외형 20세',
+            actualAge: '실제 110세',
+            residence: '구름 위 상공',
+            appearance: '은발과 흑발의 투톤, 한쪽 눈을 가린 머리, 주황색 눈, 검은 날개',
+            portrait: './assets/cheongryu.png',
+            accent: '#2D4F5C',
+            quote: '구름 위에서 내려다보면 안개 속 사정이 훤히 보일 듯하지만, 방심하면 놓치는 법일세.',
+            speechStyle: '일관된 하게체(‘~하게’, ‘~일세’, ‘~인가?’). 다른 신이나 자매에게도 예외 없이 하게체를 유지한다.',
+            personality: [
+              '장난기가 많고 관찰력이 뛰어나 사소한 변화를 금방 짚어낸다.',
+              '안개숲의 안개를 뚫고 하늘에서 숲 전체를 내려다보며 경계를 살핀다.',
+              '무언가를 시야에서 놓치는 것을 극도로 꺼리지만, 스스로도 모든 일을 알아차리진 못한다.',
+              '설향보다 조금 언니로, 설향과 자주 티격태격한다.'
+            ],
+            past: '과거 함께 다니던 동갑내기 참새신을 잠시 한눈판 사이에 요괴에게 잃었다. 그 일 이후로는 무언가가 자신의 시야에서 벗어나는 일을 유독 꺼리게 되었으며, 습관처럼 높은 곳에서 숲 전체를 바라보게 되었다.',
+            activity: '주로 구름 위에서 생활하며 숲의 흐름을 관측한다. 흥미로운 일이 생기면 장난스레 내려와 말을 걸지만, 시야를 넓게 유지하려 다시 하늘로 오르는 일이 잦다.',
+            scenarios: [
+              { label: '평소 · 상공 관측', line: '방금 숲 동쪽 해무가 흔들렸네. 자네도 보았는가? 내 눈을 피해 몰래 넘어가려는 요괴 녀석이 있는 모양일세. 잠시 다녀오겠네.', context: '장난기 속에서도 시야를 놓치지 않으려는 관찰자적 태도' },
+              { label: '설향에게 장난칠 때', line: '어이, 막내. 또 마당의 빗자루를 엉뚱한 데 세워 둔 게로군. 내 위에서 다 보고 있었네. 그러니 너무 발끈하지 말게나.', context: '언니에게도 막내에게도 일관된 하게체 유지' },
+              { label: '무경에게 보고할 때', line: '큰언니, 경계 쪽 기척은 대강 정리해 두었네. 다만 안개가 유독 짙던 골짜기 하나는 아직 확인이 덜 되었으니, 서둘러 살펴보는 게 좋겠는가?', context: '대장인 무경에게도 하게체로 담백하게 보고함' },
+              { label: '과거를 스칠 때', line: '시야에서 한순간 놓친 대가가 얼마나 무거운지, 자네는 굳이 알지 않아도 되네. 그저 내 눈이 닿는 동안은 아무도 잃고 싶지 않을 뿐일세.', context: '동갑 참새신을 잃은 기억이 스며든 조용한 하게체' }
+            ],
+            relations: [
+              { targetId: 'seolhyang', name: '설향', stance: '장난을 걸며 자주 티격태격하지만, 묵묵히 유호당을 지키는 막내를 눈여겨본다.' },
+              { targetId: 'yurang', name: '유랑', stance: '여기저기 떠도는 둘째가 무사히 돌아오는지 하늘에서 은근히 확인하곤 한다.' },
+              { targetId: 'mugyeong', name: '무경', stance: '무경의 지시로 사고 뒤처리를 맡아 혼날 때도 있지만, 숲을 지키는 원칙에는 수긍한다.' }
+            ]
+          },
+          {
+            id: 'mugyeong',
+            num: '04',
+            name: '무경',
+            hint: '큰언니 호랑이신',
+            rank: '첫째 · 안개숲의 대장 및 관리자',
+            species: '호랑이신',
+            apparentAge: '외형 14세',
+            actualAge: '실제 350세',
+            residence: '안개숲 중앙 호참사',
+            appearance: '주황색 장발, 금안, 호랑이 귀',
+            portrait: './assets/mugyeong.png',
+            accent: '#9E5423',
+            quote: '경계의 원칙을 가벼이 여기지 마라. 숲의 질서는 한 치의 방심으로 무너진다.',
+            speechStyle: '어린 목소리와 뚜렷하게 대비되는 무게감 있는 말투. 단호한 명령형 반말을 사용한다.',
+            personality: [
+              '원칙주의자이며 고집이 세다. 어린 외모와 전혀 다른 책임감과 위엄을 지녔다.',
+              '안개숲에 문제가 생기면 지휘만 하지 않고 직접 현장에 나선다.',
+              '외모를 놀림받으면 곧바로 발끈하고, 귀엽다는 말을 들으면 당황해 평정심을 잃는다.',
+              '자신의 과거는 누구에게도 쉽게 꺼내지 않는다.'
+            ],
+            past: '오래전 스스로 세운 원칙을 어기면서까지 한 인간 아이를 거두어 사랑으로 키웠다. 그러나 인간의 짧은 수명은 끝내 아이를 먼저 떠나보내게 했고, 그 깊은 상실 이후 다른 신들이 자신처럼 인간과 가까워졌다가 같은 아픔을 겪지 않도록 막으려 애쓴다.',
+            activity: '안개숲 중앙 호참사에 머물며 전체 관리와 요괴 통제를 맡는다. 설향이나 청류가 사고를 치면 직접 불러 세워 혼내고, 유랑이 사류당을 다시 세우지 않은 채 인간과 가까이 지내는 태도를 못마땅하게 여긴다.',
+            scenarios: [
+              { label: '평소 · 관리 지시', line: '똑바로 들어라. 오늘 밤은 해무가 유독 낮게 깔려 있다. 외곽에서 경계를 넘는 요괴가 있거든 미루지 말고 즉시 내게 보고해라. 직접 정리하겠다.', context: '어린 외모와 대비되는 단호하고 무게감 있는 명령형 반말' },
+              { label: '설향과 청류를 혼낼 때', line: '둘 다 거기 서라. 설향, 또 영력 조절을 놓쳤지. 청류, 넌 그것을 보면서도 재미있다고 구경만 했느냐? 당장 정리하고 호참사로 와라.', context: '사고를 친 동생들에게 엄격하게 훈계함' },
+              { label: '유랑을 대할 때', line: '사류당을 다시 세우지도 않고 언제까지 떠돌 셈이냐, 유랑. 게다가 인간들과 쓸데없이 가까이 지내지 마라. 끝이 정해진 인연에 마음을 두는 건 어리석은 짓이다.', context: '과거의 상실 때문에 인간과 가까워지려는 동생을 강하게 만류함' },
+              { label: '귀엽다는 말을 들었을 때', line: '뭐… 뭐라고?! 지금, 내게 무슨 망언을 지껄이는 것이냐! 나는 안개숲의 대장 무경이다! 겉모습만 보고 함부로 지껄이지 마라! 물러가라!', context: '귀엽다는 말이나 외모 놀림에는 순식간에 평정심을 잃고 발끈함' }
+            ],
+            relations: [
+              { targetId: 'seolhyang', name: '설향', stance: '허당기 때문에 자주 혼내지만 홀로 유호당을 관리하는 막내의 책임을 대견하게 여긴다.' },
+              { targetId: 'cheongryu', name: '청류', stance: '장난기 어린 태도는 꾸짖으면서도 상공 관측 만큼은 누구보다 신뢰한다.' },
+              { targetId: 'yurang', name: '유랑', stance: '사류당을 방치한 채 떠돌며 인간과 가까워지는 것을 못마땅해하면서도 깊은 상실을 걱정한다.' }
+            ]
+          }
+        ];
+
+        var RELATIONSHIP_OVERVIEW = [
+          { title: '설향과 유랑', dynamic: '기다림과 선물로 이어지는 온기', detail: '설향은 유랑이 유호당에 들를 때마다 눈을 반짝이며 반가워한다. 유랑은 인간계에서 본 물건과 이야기를 나눠 주며 영원꽃밭을 함께 돌본다.' },
+          { title: '설향과 청류', dynamic: '티격태격하는 선의의 믿음', detail: '나이 차가 크지 않은 막내와 셋째답게 마주치기만 하면 다투곤 한다. 그러나 청류는 설향의 뚝심을 지켜보고, 설향은 청류의 뛰어난 관찰력을 인정한다.' },
+          { title: '무경과 유랑', dynamic: '엇갈리는 상처와 인간에 대한 시선', detail: '무경은 사류당을 다시 세우지 않고 떠돌며 인간과 가까이 지내는 유랑을 못마땅하게 여긴다. 그러나 그 단호함 뒤에는 같은 상실을 되풀이하지 않기를 바라는 마음이 깔려 있다.' },
+          { title: '무경과 설향 · 청류', dynamic: '훈계 아래 자리한 신뢰', detail: '설향과 청류가 사고를 치면 무경은 거침없이 혼낸다. 설향은 헤헤거리며 넘기고 청류는 하게체로 담백하게 받아내지만, 두 동생 모두 안개숲의 대장인 큰언니를 따른다.' }
+        ];
+
+        var state = {
+          observer: 'human',
+          regionId: 'hochamsa',
+          solsticeIndex: 0,
+          seasonKey: 'spring',
+          deityId: 'seolhyang',
+          scenarioIndex: 0,
+          yurangAffinity: 45,
+          pastRevealed: false,
+          mistPhase: 'idle'
+        };
+
+        var mistTimers = [];
+
+        function escapeHtml(text) {
+          return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function attachImageFallbacks(root) {
+          var imgs = (root || document).querySelectorAll('img[data-fallback-title]');
+          imgs.forEach(function (img) {
+            if (img.dataset.fallbackBound) return;
+            img.dataset.fallbackBound = '1';
+            img.addEventListener('error', function () {
+              var box = document.createElement('div');
+              box.className = 'img-fallback';
+              box.setAttribute('role', 'img');
+              box.setAttribute('aria-label', img.alt || img.dataset.fallbackTitle);
+              box.innerHTML =
+                '<div class="bar"></div>' +
+                '<p class="title">' + escapeHtml(img.dataset.fallbackTitle) + '</p>' +
+                (img.dataset.fallbackSub ? '<p class="sub">' + escapeHtml(img.dataset.fallbackSub) + '</p>' : '');
+              img.replaceWith(box);
+            });
+          });
+        }
+
+        function clearMistTimers() {
+          mistTimers.forEach(function (id) { window.clearTimeout(id); });
+          mistTimers = [];
+        }
+
+        function enterArchive() {
+          if (state.mistPhase !== 'idle') return;
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var entrance = document.getElementById('entrance-screen');
+          var archive = document.getElementById('archive-screen');
+          var overlay = document.getElementById('mist-overlay');
+          var center = document.getElementById('mist-center');
+          var left = document.getElementById('mist-left');
+          var right = document.getElementById('mist-right');
+
+          if (reduced) {
+            entrance.classList.add('hidden');
+            archive.classList.remove('hidden');
+            document.documentElement.classList.add('archive-mode');
+            window.scrollTo(0, 0);
+            updateProgress();
+            return;
+          }
+
+          clearMistTimers();
+          state.mistPhase = 'gathering';
+          entrance.classList.add('exiting');
+          overlay.classList.remove('hidden');
+          center.className = 'animate-mist-gather';
+          left.className = 'animate-mist-gather';
+          right.className = 'animate-mist-gather';
+
+          mistTimers.push(window.setTimeout(function () {
+            entrance.classList.add('hidden');
+            entrance.classList.remove('exiting');
+            archive.classList.remove('hidden');
+            document.documentElement.classList.add('archive-mode');
+            window.scrollTo(0, 0);
+            updateProgress();
+
+            state.mistPhase = 'parting';
+            center.className = 'animate-mist-center-dissolve';
+            left.className = 'animate-mist-part-left';
+            right.className = 'animate-mist-part-right';
+          }, 420));
+
+          mistTimers.push(window.setTimeout(function () {
+            overlay.classList.add('hidden');
+            center.className = '';
+            left.className = '';
+            right.className = '';
+            state.mistPhase = 'idle';
+          }, 1820));
+        }
+
+        function returnToEntrance() {
+          clearMistTimers();
+          state.mistPhase = 'idle';
+          document.getElementById('mist-overlay').classList.add('hidden');
+          document.getElementById('archive-screen').classList.add('hidden');
+          document.getElementById('entrance-screen').classList.remove('hidden', 'exiting');
+          document.documentElement.classList.remove('archive-mode');
+          closeMobileMenu();
+          window.scrollTo(0, 0);
+        }
+
+        function closeMobileMenu() {
+          var drawer = document.getElementById('mobile-drawer');
+          var btn = document.getElementById('btn-mobile-menu');
+          drawer.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          document.getElementById('icon-menu').classList.remove('hidden');
+          document.getElementById('icon-close').classList.add('hidden');
+        }
+
+        function updateProgress() {
+          var bar = document.getElementById('read-progress');
+          var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          if (scrollable <= 0) {
+            bar.style.width = '0%';
+            return;
+          }
+          var ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+          bar.style.width = (ratio * 100).toFixed(2) + '%';
+        }
+
+        /* Render 01. Perception Matrix */
+        function renderPerception() {
+          var tabs = document.getElementById('perception-tabs');
+          var content = document.getElementById('perception-content');
+          var current = PERCEPTION_RULES.find(function (r) { return r.observer === state.observer; }) || PERCEPTION_RULES[0];
+
+          tabs.innerHTML = PERCEPTION_RULES.map(function (r) {
+            return '<button type="button" data-obs="' + r.observer + '" class="' + (r.observer === state.observer ? 'active' : '') + '">' + escapeHtml(r.label) + '</button>';
+          }).join('');
+
+          tabs.querySelectorAll('button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.observer = btn.dataset.obs;
+              renderPerception();
+            });
+          });
+
+          content.innerHTML =
+            '<p class="perception-summary">' + escapeHtml(current.summary) + '</p>' +
+            '<div class="perception-rows">' +
+              current.sees.map(function (row) {
+                return (
+                  '<div class="perception-row">' +
+                    '<div>' +
+                      '<span class="perception-target">→ ' + escapeHtml(row.target) + '</span>' +
+                      '<span class="perception-status ' + (row.can ? 'can' : 'cannot') + '">' + escapeHtml(row.status) + '</span>' +
+                    '</div>' +
+                    '<p class="perception-note">' + escapeHtml(row.note) + '</p>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+            '<div class="perception-principles">' +
+              current.principles.map(function (p, i) {
+                return '<p><span class="font-numeral" style="margin-right:8px;color:var(--sumi-subtle);">0' + (i + 1) + '.</span>' + escapeHtml(p) + '</p>';
+              }).join('') +
+            '</div>';
+        }
+
+        /* Render 02. Forest Map & Panel */
+        function renderForestMap() {
+          var mapWrap = document.getElementById('forest-map-wrap');
+          var panel = document.getElementById('region-detail-panel');
+          var active = FOREST_REGIONS.find(function (r) { return r.id === state.regionId; }) || FOREST_REGIONS[0];
+
+          var markersSvg = FOREST_REGIONS.map(function (region) {
+            var cx = (region.x / 100) * 640;
+            var cy = (region.y / 100) * 420;
+            var sel = region.id === state.regionId;
+            return (
+              '<g class="map-node" data-region="' + region.id + '" role="button" tabindex="0" aria-label="' + escapeHtml(region.name) + ' 구역 설명 보기" style="cursor:pointer;">' +
+                (sel ? '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="' + region.accent + '" fill-opacity="0.14" stroke="' + region.accent + '" stroke-width="1.2" />' : '') +
+                '<circle cx="' + cx + '" cy="' + cy + '" r="' + (sel ? '8' : '6') + '" fill="' + (sel ? region.accent : '#2B3137') + '" stroke="#F3F2EE" stroke-width="2" />' +
+                '<text x="' + cx + '" y="' + (cy - 16) + '" text-anchor="middle" fill="' + (sel ? '#1B1E23' : '#40464E') + '" font-size="' + (sel ? '13' : '12') + '" font-weight="' + (sel ? '700' : '500') + '" font-family="Gowun Batang, serif">' + escapeHtml(region.name) + '</text>' +
+              '</g>'
+            );
+          }).join('');
+
+          mapWrap.innerHTML =
+            '<svg viewBox="0 0 640 420" role="img" aria-label="조선과 일본 사이 동해에 위치한 안개숲 구역 배치도">' +
+              '<defs>' +
+                '<radialGradient id="clearZone" cx="50%" cy="50%" r="50%">' +
+                  '<stop offset="0%" stop-color="#FBFBF8" stop-opacity="0.95" />' +
+                  '<stop offset="68%" stop-color="#F5F3EE" stop-opacity="0.72" />' +
+                  '<stop offset="100%" stop-color="#DDDCD4" stop-opacity="0" />' +
+                '</radialGradient>' +
+                '<radialGradient id="fogLayer" cx="50%" cy="50%" r="50%">' +
+                  '<stop offset="0%" stop-color="#C8D0D1" stop-opacity="0.48" />' +
+                  '<stop offset="100%" stop-color="#ECEAE3" stop-opacity="0" />' +
+                '</radialGradient>' +
+              '</defs>' +
+              '<rect width="640" height="420" fill="#E8E6DF" />' +
+              '<path d="M0 0 L82 0 Q112 110 88 215 Q68 310 105 420 L0 420 Z" fill="#D7D3C9" />' +
+              '<path d="M640 0 L558 0 Q536 128 564 236 Q580 318 548 420 L640 420 Z" fill="#D7D3C9" />' +
+              '<text x="38" y="214" fill="#5E636B" font-size="12" font-family="Gowun Batang, serif" text-anchor="middle">조선</text>' +
+              '<text x="602" y="214" fill="#5E636B" font-size="12" font-family="Gowun Batang, serif" text-anchor="middle">일본</text>' +
+              '<ellipse cx="320" cy="212" rx="220" ry="158" fill="url(#fogLayer)" />' +
+              '<ellipse cx="320" cy="212" rx="176" ry="122" fill="none" stroke="#9EA7A8" stroke-width="1" stroke-dasharray="4 6" />' +
+              '<ellipse cx="320" cy="212" rx="112" ry="82" fill="none" stroke="#B4B8B5" stroke-width="0.8" />' +
+              '<ellipse cx="478" cy="256" rx="84" ry="62" fill="url(#clearZone)" />' +
+              '<text x="478" y="314" fill="#6A6F76" font-size="10" font-family="IBM Plex Sans KR, sans-serif" text-anchor="middle">안개가 걷힌 평온 구역</text>' +
+              '<line x1="320" y1="210" x2="460" y2="277" stroke="#A6A39A" stroke-width="1" stroke-dasharray="2 4" />' +
+              '<line x1="320" y1="210" x2="179" y2="105" stroke="#A6A39A" stroke-width="1" stroke-dasharray="2 4" />' +
+              '<line x1="460" y1="277" x2="537" y2="218" stroke="#A6A39A" stroke-width="1" />' +
+              '<line x1="320" y1="210" x2="154" y2="310" stroke="#A6A39A" stroke-width="1" stroke-dasharray="3 5" />' +
+              markersSvg +
+              '<text x="320" y="394" fill="#6D737C" font-size="11" font-family="IBM Plex Sans KR, sans-serif" text-anchor="middle">각 지점을 선택해 구역 기록을 확인하세요</text>' +
+            '</svg>';
+
+          mapWrap.querySelectorAll('.map-node').forEach(function (node) {
+            node.addEventListener('click', function () {
+              state.regionId = node.getAttribute('data-region');
+              renderForestMap();
+            });
+            node.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                state.regionId = node.getAttribute('data-region');
+                renderForestMap();
+              }
+            });
+          });
+
+          panel.innerHTML =
+            '<div>' +
+              '<p style="font-size:12px;color:var(--sumi-subtle);">' + escapeHtml(active.role) + '</p>' +
+              '<h3 class="font-serif" style="font-size:28px;font-weight:400;margin-top:8px;">' + escapeHtml(active.name) + '</h3>' +
+              '<div class="region-rule"></div>' +
+              '<p style="font-size:15px;line-height:1.8;color:var(--sumi-body);">' + escapeHtml(active.description) + '</p>' +
+              '<dl class="region-dl">' +
+                '<div class="region-dl-row"><dt style="color:var(--sumi-subtle);flex-shrink:0;">관리</dt><dd style="color:var(--sumi);text-align:right;font-weight:500;">' + escapeHtml(active.guardian) + '</dd></div>' +
+                '<div class="region-dl-row"><dt style="color:var(--sumi-subtle);flex-shrink:0;">분위기</dt><dd style="color:var(--sumi-body);text-align:right;">' + escapeHtml(active.atmosphere) + '</dd></div>' +
+              '</dl>' +
+            '</div>' +
+            '<div class="region-chips">' +
+              FOREST_REGIONS.map(function (r) {
+                return '<button type="button" class="chip-btn ' + (r.id === state.regionId ? 'active' : '') + '" data-region="' + r.id + '">' + escapeHtml(r.name) + '</button>';
+              }).join('') +
+            '</div>';
+
+          panel.querySelectorAll('.chip-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.regionId = btn.dataset.region;
+              renderForestMap();
+            });
+          });
+        }
+
+        /* Render Solstice Timeline */
+        function renderSolstice() {
+          var tabs = document.getElementById('solstice-tabs');
+          var body = document.getElementById('solstice-body');
+          var cur = SOLSTICE_PHASES[state.solsticeIndex];
+
+          tabs.innerHTML = SOLSTICE_PHASES.map(function (p, i) {
+            return (
+              '<button type="button" class="solstice-tab ' + (i === state.solsticeIndex ? 'active' : '') + '" data-idx="' + i + '">' +
+                '<p class="time tabular-nums">' + escapeHtml(p.time) + '</p>' +
+                '<p class="name">' + escapeHtml(p.short) + '</p>' +
+              '</button>'
+            );
+          }).join('');
+
+          tabs.querySelectorAll('.solstice-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.solsticeIndex = Number(btn.dataset.idx);
+              renderSolstice();
+            });
+          });
+
+          body.innerHTML =
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--sumi-subtle);">' +
+              '<span>' + escapeHtml(cur.label) + '</span>' +
+              '<span style="color:var(--shrine-red);font-weight:500;">' + escapeHtml(cur.status) + '</span>' +
+            '</div>' +
+            '<h4 class="font-serif" style="font-size:22px;font-weight:400;margin-top:12px;">' + escapeHtml(cur.title) + '</h4>' +
+            '<p style="font-size:15px;line-height:1.85;color:var(--sumi-body);margin-top:16px;">' + escapeHtml(cur.detail) + '</p>' +
+            '<p style="margin-top:20px;padding-top:16px;border-top:1px solid var(--washi-border-soft);font-size:12px;color:var(--sumi-muted);">핵심 규칙 · ' + escapeHtml(cur.rule) + '</p>';
+        }
+
+        /* Render Compact Vertical Eternal Garden */
+        function renderGarden() {
+          var season = GARDEN_SEASONS.find(function (s) { return s.key === state.seasonKey; }) || GARDEN_SEASONS[0];
+          var plateWrap = document.getElementById('garden-plate-wrap');
+          var tabs = document.getElementById('garden-season-tabs');
+          var info = document.getElementById('garden-season-info');
+
+          tabs.innerHTML = GARDEN_SEASONS.map(function (s) {
+            return '<button type="button" data-season="' + s.key + '" class="' + (s.key === state.seasonKey ? 'active' : '') + '">' + escapeHtml(s.label) + '</button>';
+          }).join('');
+
+          tabs.querySelectorAll('button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.seasonKey = btn.dataset.season;
+              renderGarden();
+            });
+          });
+
+          var flowers = [
+            [56, 404, 0.92, 0], [108, 424, 1.04, 1], [162, 398, 0.88, 2], [218, 432, 1.08, 3],
+            [274, 406, 0.96, 0], [332, 426, 1.02, 1], [386, 400, 0.9, 2], [432, 420, 0.94, 3],
+            [84, 472, 1.18, 2], [152, 486, 1.1, 0], [238, 478, 1.22, 1], [312, 488, 1.12, 3],
+            [394, 474, 1.16, 0], [118, 526, 1.24, 3], [204, 534, 1.15, 2], [288, 524, 1.28, 0],
+            [368, 536, 1.18, 1]
+          ];
+
+          var flowersSvg = flowers.map(function (f, i) {
+            var color = season.flowerPalette[f[3] % season.flowerPalette.length];
+            var stem = season.isNight ? '#1D2C2B' : '#2C4735';
+            var leaf = season.isNight ? '#213331' : '#355A41';
+            var center = season.isNight ? '#E7CA94' : '#F3DF98';
+            return (
+              '<g transform="translate(' + f[0] + ',' + f[1] + ') scale(' + f[2] + ')">' +
+                '<line x1="0" y1="0" x2="' + ((i % 2 === 0 ? 1 : -1) * 3) + '" y2="38" stroke="' + stem + '" stroke-width="1.6" />' +
+                '<ellipse cx="-5" cy="22" rx="4.8" ry="2" transform="rotate(-24 -5 22)" fill="' + leaf + '" />' +
+                '<circle cx="0" cy="-6" r="5" fill="' + color + '" opacity="0.92" />' +
+                '<circle cx="-5.5" cy="-1" r="4.6" fill="' + color + '" opacity="0.88" />' +
+                '<circle cx="5.5" cy="-1" r="4.6" fill="' + color + '" opacity="0.88" />' +
+                '<circle cx="-3.5" cy="5" r="4.4" fill="' + color + '" opacity="0.85" />' +
+                '<circle cx="3.5" cy="5" r="4.4" fill="' + color + '" opacity="0.85" />' +
+                '<circle cx="0" cy="0.5" r="2.6" fill="' + center + '" />' +
+              '</g>'
+            );
+          }).join('');
+
+          var stars = season.isNight
+            ? '<g fill="#F4F6F9" opacity="0.78">' +
+                '<circle cx="82" cy="74" r="1.4"/><circle cx="154" cy="126" r="1.1"/>' +
+                '<circle cx="226" cy="68" r="1.6"/><circle cx="288" cy="148" r="1.2"/>' +
+                '<circle cx="348" cy="90" r="1.5"/><circle cx="412" cy="162" r="1.0"/>' +
+                '<circle cx="118" cy="186" r="1.1"/>' +
+              '</g>'
+            : '';
+
+          var petals = [
+            ['16%', '14%', '0s', '12s', 0],
+            ['38%', '26%', '3.5s', '14s', 1],
+            ['62%', '10%', '6s', '13s', 2],
+            ['80%', '22%', '2s', '15s', 0],
+            ['50%', '34%', '5s', '11s', 1]
+          ].map(function (p, i) {
+            return (
+              '<span class="petal-dot animate-petal" style="left:' + p[0] + ';top:' + p[1] +
+              ';width:' + (i % 2 === 0 ? '7px' : '5px') + ';height:' + (i % 2 === 0 ? '4.5px' : '3.5px') +
+              ';background:' + season.petalColors[p[4]] + ';animation-delay:' + p[2] +
+              ';animation-duration:' + p[3] + ';"></span>'
+            );
+          }).join('');
+
+          plateWrap.innerHTML =
+            '<div class="garden-wrap">' +
+              '<div class="garden-frame">' +
+                '<svg viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" aria-label="영원꽃밭 — ' + escapeHtml(season.label + ' ' + season.timeOfDay) + ' 풍경">' +
+                  '<defs>' +
+                    '<linearGradient id="sky-g" x1="0" y1="0" x2="0" y2="1">' +
+                      '<stop offset="0%" stop-color="' + season.skyTop + '"/>' +
+                      '<stop offset="100%" stop-color="' + season.skyBottom + '"/>' +
+                    '</linearGradient>' +
+                    '<radialGradient id="sun-g" cx="50%" cy="50%" r="50%">' +
+                      '<stop offset="0%" stop-color="' + season.sunColor + '" stop-opacity="0.95"/>' +
+                      '<stop offset="48%" stop-color="' + season.sunColor + '" stop-opacity="0.3"/>' +
+                      '<stop offset="100%" stop-color="' + season.sunColor + '" stop-opacity="0"/>' +
+                    '</radialGradient>' +
+                    '<linearGradient id="mist-g" x1="0" y1="0" x2="0" y2="1">' +
+                      '<stop offset="0%" stop-color="' + (season.isNight ? '#8AA0B5' : '#FFFFFF') + '" stop-opacity="0"/>' +
+                      '<stop offset="56%" stop-color="' + (season.isNight ? '#6E859C' : '#F3F4F2') + '" stop-opacity="' + season.mistOpacity + '"/>' +
+                      '<stop offset="100%" stop-color="' + (season.isNight ? '#2B3A4A' : '#ECEEEB') + '" stop-opacity="0"/>' +
+                    '</linearGradient>' +
+                  '</defs>' +
+                  '<rect width="480" height="640" fill="url(#sky-g)" />' +
+                  stars +
+                  '<circle cx="' + ((season.sunX / 100) * 480) + '" cy="' + (season.sunY * 3.8 + 44) + '" r="' + (season.isNight ? 92 : 140) + '" fill="url(#sun-g)" />' +
+                  '<circle cx="' + ((season.sunX / 100) * 480) + '" cy="' + (season.sunY * 3.8 + 44) + '" r="' + (season.isNight ? 24 : 30) + '" fill="' + season.sunColor + '" opacity="' + (season.isNight ? 0.92 : 0.88) + '" />' +
+                  '<path d="M0 330 Q120 264 250 310 T480 296 L480 640 L0 640 Z" fill="' + season.hillBack + '" />' +
+                  '<g opacity="' + (season.isNight ? 0.52 : 0.42) + '" fill="' + (season.isNight ? '#1E2833' : '#41554D') + '">' +
+                    '<path d="M26 320 L40 248 L54 320 Z"/><path d="M52 326 L64 268 L76 326 Z"/>' +
+                    '<path d="M402 310 L418 238 L434 310 Z"/><path d="M430 318 L444 262 L458 318 Z"/>' +
+                  '</g>' +
+                  '<rect x="0" y="232" width="480" height="175" fill="url(#mist-g)" />' +
+                  '<path d="M0 364 Q140 318 296 352 T480 340 L480 640 L0 640 Z" fill="' + season.hillMid + '" />' +
+                  '<g transform="translate(86, 286)" opacity="' + (season.isNight ? 0.78 : 0.86) + '">' +
+                    '<path d="M0 40 L76 40 L76 58 L0 58 Z" fill="' + (season.isNight ? '#26303B' : '#5E4B3E') + '" />' +
+                    '<path d="M-14 40 Q38 14 90 40 L76 43 Q38 25 0 43 Z" fill="' + (season.isNight ? '#1C242C' : '#3C322A') + '" />' +
+                    '<rect x="24" y="44" width="11" height="11" fill="' + (season.isNight ? '#D9864C' : '#EAE4D8') + '" opacity="' + (season.isNight ? 0.85 : 0.65) + '" />' +
+                    '<rect x="41" y="44" width="11" height="11" fill="' + (season.isNight ? '#D9864C' : '#EAE4D8') + '" opacity="' + (season.isNight ? 0.85 : 0.65) + '" />' +
+                  '</g>' +
+                  '<path d="M0 406 Q160 356 324 396 T480 384 L480 640 L0 640 Z" fill="' + season.hillFront + '" />' +
+                  '<path d="M0 492 Q170 456 340 486 T480 472 L480 640 L0 640 Z" fill="' + (season.isNight ? '#121921' : '#3E5443') + '" opacity="0.52" />' +
+                  flowersSvg +
+                  '<path d="M0 572 Q150 548 300 574 Q390 558 480 576 L480 640 L0 640 Z" fill="' + (season.isNight ? '#0E141B' : '#2B3E31') + '" opacity="0.34" />' +
+                '</svg>' +
+                '<div class="petal-layer" aria-hidden="true">' + petals + '</div>' +
+                '<div class="garden-overlay-label">' +
+                  '<p class="font-serif" style="font-size:16px;">' + escapeHtml(season.label + ' · ' + season.timeOfDay) + '</p>' +
+                  '<p style="font-size:11px;color:#E2DFD7;margin-top:2px;">' + escapeHtml(season.flowers) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<p class="font-serif" style="font-size:12px;font-style:italic;color:var(--sumi-muted);margin-top:10px;">도판 06 — 영원꽃밭 (' + escapeHtml(season.label + ' · ' + season.timeOfDay) + ')</p>' +
+            '</div>';
+
+          info.innerHTML =
+            '<p style="font-size:12px;color:var(--shrine-red);">' + escapeHtml(season.label + ' · ' + season.timeOfDay + ' — ' + season.flowers) + '</p>' +
+            '<p style="font-size:15px;line-height:1.85;color:var(--sumi);margin-top:12px;max-width:560px;">' + escapeHtml(season.atmosphere) + '</p>' +
+            '<p style="font-size:14px;line-height:1.85;color:#40464E;margin-top:12px;max-width:560px;">' + escapeHtml(season.note) + '</p>';
+        }
+
+        /* Render 04. Deities */
+        function selectDeity(id) {
+          state.deityId = id;
+          state.scenarioIndex = 0;
+          state.pastRevealed = false;
+          renderDeities();
+        }
+
+        function renderDeities() {
+          var tabs = document.getElementById('deity-tabs');
+          var dossier = document.getElementById('deity-dossier');
+          var deity = DEITIES.find(function (d) { return d.id === state.deityId; }) || DEITIES[0];
+
+          tabs.innerHTML = DEITIES.map(function (d) {
+            var sel = d.id === state.deityId;
+            return (
+              '<button type="button" role="tab" aria-selected="' + sel + '" class="deity-tab ' + (sel ? 'active' : '') + '" data-id="' + d.id + '">' +
+                '<span class="font-numeral" style="margin-right:8px;font-size:12px;opacity:0.75;">' + d.num + '</span>' +
+                '<span>' + escapeHtml(d.name) + '</span>' +
+                '<span class="species">' + escapeHtml(d.species) + '</span>' +
+                (sel ? '<span class="tab-bar" style="background:' + d.accent + ';"></span>' : '') +
+              '</button>'
+            );
+          }).join('');
+
+          tabs.querySelectorAll('.deity-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () { selectDeity(btn.dataset.id); });
+          });
+
+          var scenarios = deity.id === 'yurang'
+            ? deity.scenarios.filter(function (s) { return s.tier === (state.yurangAffinity < 70 ? 'low' : 'high'); })
+            : deity.scenarios;
+          var curScenario = scenarios[state.scenarioIndex] || scenarios[0];
+
+          var companionRow = deity.companion
+            ? '<div class="dossier-row"><dt>함께하는 존재</dt><dd><strong style="color:var(--sumi);font-weight:500;">' + escapeHtml(deity.companion.name) + '</strong><span aria-hidden="true" style="margin:0 6px;color:var(--sumi-subtle);">·</span>' + escapeHtml(deity.companion.description) + '</dd></div>'
+            : '';
+
+          var chevronSvg = state.pastRevealed
+            ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>'
+            : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+          var affinityHtml = deity.id === 'yurang'
+            ? '<div class="affinity-box">' +
+                '<label for="yurang-affinity" style="display:block;font-size:12px;color:var(--sumi-muted);margin-bottom:8px;">상대와의 친밀도 조절 (70 미만 존댓말 / 70 이상 따뜻한 반말)</label>' +
+                '<input id="yurang-affinity" class="archive-slider" type="range" min="0" max="100" value="' + state.yurangAffinity + '" />' +
+                '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--sumi-subtle);" class="tabular-nums"><span>0</span><span>70 (말투 전환)</span><span>100</span></div>' +
+              '</div>'
+            : '';
+
+          dossier.innerHTML =
+            '<div class="plate-box">' +
+              '<div class="plate-media-16x9">' +
+                '<img src="' + deity.portrait + '" alt="' + escapeHtml(deity.name + ' (' + deity.species + ') 일러스트') + '" data-fallback-title="' + escapeHtml(deity.name) + '" data-fallback-sub="' + escapeHtml(deity.hint) + '" />' +
+              '</div>' +
+              '<div class="plate-caption">' +
+                '<span class="font-serif" style="font-style:italic;">도판 ' + deity.num + ' — ' + escapeHtml(deity.name + ' (' + deity.species + ')') + '</span>' +
+                '<span class="tabular-nums">' + escapeHtml(deity.apparentAge + ' · ' + deity.actualAge) + '</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="grid-12" style="margin-top:40px;align-items:start;">' +
+              '<div class="col-7">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;">' +
+                  '<div>' +
+                    '<p style="font-size:12px;color:var(--sumi-subtle);">' + escapeHtml(deity.rank) + '</p>' +
+                    '<h3 class="font-serif" style="font-size:34px;font-weight:400;margin-top:4px;">' + escapeHtml(deity.name) + '</h3>' +
+                  '</div>' +
+                  '<span style="font-size:14px;color:var(--sumi-muted);">거처 · ' + escapeHtml(deity.residence) + '</span>' +
+                '</div>' +
+                '<blockquote class="deity-quote">“' + escapeHtml(deity.quote) + '”</blockquote>' +
+                '<dl class="dossier-dl">' +
+                  '<div class="dossier-row"><dt>외형 특징</dt><dd style="color:var(--sumi);">' + escapeHtml(deity.appearance) + '</dd></div>' +
+                  '<div class="dossier-row"><dt>말투</dt><dd style="color:var(--sumi);">' + escapeHtml(deity.speechStyle) + '</dd></div>' +
+                  '<div class="dossier-row"><dt>성격</dt><dd>' + deity.personality.map(function (p) { return '<p style="margin-bottom:4px;">' + escapeHtml(p) + '</p>'; }).join('') + '</dd></div>' +
+                  companionRow +
+                  '<div class="dossier-row">' +
+                    '<dt>과거의 기억</dt>' +
+                    '<dd>' +
+                      '<button type="button" id="btn-past-toggle" class="btn-past-toggle" aria-expanded="' + state.pastRevealed + '">' +
+                        '<span>' + (state.pastRevealed ? '과거의 기억 접기' : '과거의 기억 열람하기') + '</span>' + chevronSvg +
+                      '</button>' +
+                      (state.pastRevealed ? '<p class="past-content">' + escapeHtml(deity.past) + '</p>' : '') +
+                    '</dd>' +
+                  '</div>' +
+                  '<div class="dossier-row"><dt>생활 패턴</dt><dd>' + escapeHtml(deity.activity) + '</dd></div>' +
+                '</dl>' +
+              '</div>' +
+
+              '<div class="col-5" style="display:flex;flex-direction:column;gap:32px;">' +
+                '<div class="speech-card">' +
+                  '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;">' +
+                    '<h4 class="font-serif" style="font-size:18px;font-weight:400;">말투 기록</h4>' +
+                    (deity.id === 'yurang'
+                      ? '<span id="affinity-badge" style="font-size:12px;font-weight:500;color:var(--shrine-red);" class="tabular-nums">친밀도 ' + state.yurangAffinity + ' · ' + (state.yurangAffinity < 70 ? '존댓말 구간' : '반말 구간') + '</span>'
+                      : '') +
+                  '</div>' +
+                  affinityHtml +
+                  '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="scenario-chips">' +
+                    scenarios.map(function (sc, i) {
+                      return '<button type="button" class="chip-btn ' + (i === state.scenarioIndex ? 'active' : '') + '" style="' + (i === state.scenarioIndex ? '' : 'background:var(--washi-bg);') + '" data-sc="' + i + '">' + escapeHtml(sc.label) + '</button>';
+                    }).join('') +
+                  '</div>' +
+                  (curScenario
+                    ? '<div><p class="font-serif" style="font-size:17px;line-height:1.8;color:var(--sumi);">“' + escapeHtml(curScenario.line) + '”</p>' +
+                      '<p style="font-size:12px;color:var(--sumi-subtle);margin-top:12px;">' + escapeHtml(curScenario.context) + '</p></div>'
+                    : '') +
+                '</div>' +
+
+                '<div class="relation-list">' +
+                  '<h4 style="font-size:12px;color:var(--sumi-subtle);font-weight:400;">' + escapeHtml(deity.name) + '의 자매 관계</h4>' +
+                  deity.relations.map(function (rel) {
+                    return (
+                      '<button type="button" class="relation-btn" data-target="' + rel.targetId + '">' +
+                        '<p class="rel-name">' + escapeHtml(rel.name) + '</p>' +
+                        '<p class="rel-stance">' + escapeHtml(rel.stance) + '</p>' +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+            '</div>';
+
+          attachImageFallbacks(dossier);
+
+          var pastBtn = document.getElementById('btn-past-toggle');
+          if (pastBtn) {
+            pastBtn.addEventListener('click', function () {
+              state.pastRevealed = !state.pastRevealed;
+              renderDeities();
+            });
+          }
+
+          var slider = document.getElementById('yurang-affinity');
+          if (slider) {
+            slider.addEventListener('input', function () {
+              var prevTier = state.yurangAffinity < 70 ? 'low' : 'high';
+              state.yurangAffinity = Number(slider.value);
+              var nextTier = state.yurangAffinity < 70 ? 'low' : 'high';
+              var badge = document.getElementById('affinity-badge');
+              if (badge) {
+                badge.textContent = '친밀도 ' + state.yurangAffinity + ' · ' + (nextTier === 'low' ? '존댓말 구간' : '반말 구간');
+              }
+              if (prevTier !== nextTier) {
+                state.scenarioIndex = 0;
+                renderDeities();
+                var refocused = document.getElementById('yurang-affinity');
+                if (refocused) refocused.focus();
+              }
+            });
+          }
+
+          dossier.querySelectorAll('#scenario-chips button').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              state.scenarioIndex = Number(btn.dataset.sc);
+              renderDeities();
+            });
+          });
+
+          dossier.querySelectorAll('.relation-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              selectDeity(btn.dataset.target);
+            });
+          });
+        }
+
+        function renderRelationshipOverview() {
+          var grid = document.getElementById('relationship-overview-grid');
+          grid.innerHTML = RELATIONSHIP_OVERVIEW.map(function (item) {
+            return (
+              '<div class="overview-item">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;">' +
+                  '<h4 class="font-serif" style="font-size:20px;font-weight:400;">' + escapeHtml(item.title) + '</h4>' +
+                  '<span style="font-size:12px;color:var(--shrine-red);">' + escapeHtml(item.dynamic) + '</span>' +
+                '</div>' +
+                '<p style="font-size:14px;line-height:1.8;color:#40464E;margin-top:12px;">' + escapeHtml(item.detail) + '</p>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        /* Bind Global Events */
+        document.getElementById('btn-enter').addEventListener('click', enterArchive);
+        document.getElementById('btn-return-top').addEventListener('click', returnToEntrance);
+        document.getElementById('btn-return-mobile').addEventListener('click', returnToEntrance);
+        document.getElementById('btn-return-footer').addEventListener('click', returnToEntrance);
+
+        document.getElementById('btn-mobile-menu').addEventListener('click', function () {
+          var drawer = document.getElementById('mobile-drawer');
+          var open = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !open);
+          this.setAttribute('aria-expanded', String(open));
+          document.getElementById('icon-menu').classList.toggle('hidden', open);
+          document.getElementById('icon-close').classList.toggle('hidden', !open);
+        });
+
+        document.querySelectorAll('#mobile-drawer a').forEach(function (link) {
+          link.addEventListener('click', closeMobileMenu);
+        });
+
+        window.addEventListener('scroll', updateProgress, { passive: true });
+
+        /* Admin Password Gate & Downloads */
+        var ADMIN_HASH = '268e0cd754a61e5cad1597828d20581cf90f645b529ac58a1f1a79bedae9ca5c';
+        var ADMIN_ASSETS = [
+          { path: './assets/entrance.jpg', name: 'assets/entrance.jpg' },
+          { path: './assets/yuhodang.jpg', name: 'assets/yuhodang.jpg' },
+          { path: './assets/seolhyang.png', name: 'assets/seolhyang.png' },
+          { path: './assets/yurang.png', name: 'assets/yurang.png' },
+          { path: './assets/cheongryu.png', name: 'assets/cheongryu.png' },
+          { path: './assets/mugyeong.png', name: 'assets/mugyeong.png' }
+        ];
+        var adminUnlocked = false;
+
+        function sha256Fallback(ascii) {
+          function rightRotate(v, amt) { return (v >>> amt) | (v << (32 - amt)); }
+          var bytes = new TextEncoder().encode(ascii);
+          var bitLen = bytes.length * 8;
+          var wordCount = (((bytes.length + 8) >> 6) + 1) * 16;
+          var words = new Array(wordCount);
+          for (var z = 0; z < wordCount; z++) words[z] = 0;
+          for (var i = 0; i < bytes.length; i++) {
+            words[i >> 2] |= bytes[i] << ((3 - i) % 4) * 8;
+          }
+          words[bytes.length >> 2] |= 0x80 << ((3 - bytes.length) % 4) * 8;
+          words[wordCount - 1] = bitLen;
+          var hash = [
+            0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+            0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+          ];
+          var k = [
+            0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+            0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+            0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+            0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+            0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+            0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+            0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+            0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+          ];
+          for (var j = 0; j < words.length; j += 16) {
+            var w = words.slice(j, j + 16);
+            for (var n = 16; n < 64; n++) {
+              var s0 = rightRotate(w[n - 15], 7) ^ rightRotate(w[n - 15], 18) ^ (w[n - 15] >>> 3);
+              var s1 = rightRotate(w[n - 2], 17) ^ rightRotate(w[n - 2], 19) ^ (w[n - 2] >>> 10);
+              w[n] = (w[n - 16] + s0 + w[n - 7] + s1) | 0;
+            }
+            var a = hash[0], b = hash[1], c = hash[2], d = hash[3];
+            var e = hash[4], f = hash[5], g = hash[6], h = hash[7];
+            for (var t = 0; t < 64; t++) {
+              var S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25);
+              var ch = (e & f) ^ (~e & g);
+              var temp1 = (h + S1 + ch + k[t] + w[t]) | 0;
+              var S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22);
+              var maj = (a & b) ^ (a & c) ^ (b & c);
+              var temp2 = (S0 + maj) | 0;
+              h = g; g = f; f = e; e = (d + temp1) | 0;
+              d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+            }
+            hash[0] = (hash[0] + a) | 0; hash[1] = (hash[1] + b) | 0;
+            hash[2] = (hash[2] + c) | 0; hash[3] = (hash[3] + d) | 0;
+            hash[4] = (hash[4] + e) | 0; hash[5] = (hash[5] + f) | 0;
+            hash[6] = (hash[6] + g) | 0; hash[7] = (hash[7] + h) | 0;
+          }
+          return hash.map(function (v) { return (v >>> 0).toString(16).padStart(8, '0'); }).join('');
+        }
+
+        async function hashPassword(input) {
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            var buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+            return Array.prototype.map.call(new Uint8Array(buf), function (x) {
+              return x.toString(16).padStart(2, '0');
+            }).join('');
+          }
+          return sha256Fallback(input);
+        }
+
+        function crc32(bytes) {
+          var c = 0xffffffff;
+          for (var i = 0; i < bytes.length; i++) {
+            c ^= bytes[i];
+            for (var k = 0; k < 8; k++) {
+              c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+            }
+          }
+          return (c ^ 0xffffffff) >>> 0;
+        }
+
+        function buildStoreZip(files) {
+          var encoder = new TextEncoder();
+          var localParts = [];
+          var centralParts = [];
+          var offset = 0;
+
+          files.forEach(function (file) {
+            var nameBytes = encoder.encode(file.name);
+            var data = file.data;
+            var crc = crc32(data);
+
+            var local = new Uint8Array(30 + nameBytes.length);
+            var lv = new DataView(local.buffer);
+            lv.setUint32(0, 0x04034b50, true);
+            lv.setUint16(4, 20, true);
+            lv.setUint16(8, 0, true);
+            lv.setUint32(14, crc, true);
+            lv.setUint32(18, data.length, true);
+            lv.setUint32(22, data.length, true);
+            lv.setUint16(26, nameBytes.length, true);
+            local.set(nameBytes, 30);
+
+            localParts.push(local, data);
+
+            var central = new Uint8Array(46 + nameBytes.length);
+            var cv = new DataView(central.buffer);
+            cv.setUint32(0, 0x02014b50, true);
+            cv.setUint16(4, 20, true);
+            cv.setUint16(6, 20, true);
+            cv.setUint32(16, crc, true);
+            cv.setUint32(20, data.length, true);
+            cv.setUint32(24, data.length, true);
+            cv.setUint16(28, nameBytes.length, true);
+            cv.setUint32(42, offset, true);
+            central.set(nameBytes, 46);
+
+            centralParts.push(central);
+            offset += local.length + data.length;
+          });
+
+          var centralSize = centralParts.reduce(function (s, a) { return s + a.length; }, 0);
+          var end = new Uint8Array(22);
+          var ev = new DataView(end.buffer);
+          ev.setUint32(0, 0x06054b50, true);
+          ev.setUint16(8, files.length, true);
+          ev.setUint16(10, files.length, true);
+          ev.setUint32(12, centralSize, true);
+          ev.setUint32(16, offset, true);
+
+          return new Blob(localParts.concat(centralParts, [end]), { type: 'application/zip' });
+        }
+
+        function triggerBlobDownload(blob, filename) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+
+        var adminModal = document.getElementById('admin-modal');
+        var adminAuthForm = document.getElementById('admin-auth-form');
+        var adminPassword = document.getElementById('admin-password');
+        var adminError = document.getElementById('admin-error');
+        var adminPanel = document.getElementById('admin-download-panel');
+        var adminStatus = document.getElementById('admin-dl-status');
+
+        function syncAdminView() {
+          adminAuthForm.classList.toggle('hidden', adminUnlocked);
+          adminPanel.classList.toggle('hidden', !adminUnlocked);
+        }
+
+        function openAdminModal() {
+          adminError.textContent = '';
+          adminStatus.textContent = '';
+          syncAdminView();
+          adminModal.classList.remove('hidden');
+          if (!adminUnlocked) {
+            adminPassword.value = '';
+            window.setTimeout(function () { adminPassword.focus(); }, 20);
+          }
+        }
+
+        function closeAdminModal() {
+          adminModal.classList.add('hidden');
+        }
+
+        document.getElementById('btn-admin-open').addEventListener('click', openAdminModal);
+        document.getElementById('btn-admin-close').addEventListener('click', closeAdminModal);
+        document.getElementById('btn-admin-cancel').addEventListener('click', closeAdminModal);
+
+        adminModal.addEventListener('click', function (e) {
+          if (e.target === adminModal) closeAdminModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !adminModal.classList.contains('hidden')) {
+            closeAdminModal();
+          }
+        });
+
+        adminAuthForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var val = adminPassword.value;
+          if (!val) {
+            adminError.textContent = '비밀번호를 입력해 주세요.';
+            return;
+          }
+          var digest = await hashPassword(val);
+          if (digest === ADMIN_HASH) {
+            adminUnlocked = true;
+            adminError.textContent = '';
+            adminPassword.value = '';
+            syncAdminView();
+          } else {
+            adminError.textContent = '비밀번호가 올바르지 않습니다.';
+            adminPassword.select();
+          }
+        });
+
+        document.getElementById('btn-admin-lock').addEventListener('click', function () {
+          adminUnlocked = false;
+          adminStatus.textContent = '';
+          syncAdminView();
+          adminPassword.focus();
+        });
+
+        document.getElementById('btn-download-html').addEventListener('click', async function () {
+          adminStatus.textContent = 'index.html을 준비하고 있습니다…';
+          try {
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+              var res = await fetch('./index.html', { cache: 'no-store' });
+              if (!res.ok) throw new Error('fetch failed');
+              var text = await res.text();
+              triggerBlobDownload(new Blob([text], { type: 'text/html;charset=utf-8' }), 'index.html');
+              adminStatus.textContent = 'index.html 다운로드를 시작했습니다.';
+              return;
+            }
+          } catch (err) {
+            /* fallback to DOM snapshot */
+          }
+          var clone = document.documentElement.cloneNode(true);
+          var modalEl = clone.querySelector('#admin-modal');
+          if (modalEl) modalEl.classList.add('hidden');
+          var htmlStr = '<!doctype html>\n' + clone.outerHTML;
+          triggerBlobDownload(new Blob([htmlStr], { type: 'text/html;charset=utf-8' }), 'index.html');
+          adminStatus.textContent = 'index.html 다운로드를 시작했습니다.';
+        });
+
+        document.getElementById('btn-download-zip').addEventListener('click', async function () {
+          var btn = this;
+          btn.disabled = true;
+          adminStatus.textContent = '이미지 파일을 모으는 중입니다…';
+          try {
+            var loaded = [];
+            for (var i = 0; i < ADMIN_ASSETS.length; i++) {
+              var item = ADMIN_ASSETS[i];
+              var res = await fetch(item.path);
+              if (!res.ok) throw new Error(item.name);
+              var buf = await res.arrayBuffer();
+              loaded.push({ name: item.name, data: new Uint8Array(buf) });
+            }
+            var zipBlob = buildStoreZip(loaded);
+            triggerBlobDownload(zipBlob, 'mist-forest-assets.zip');
+            adminStatus.textContent = '이미지 ZIP 다운로드를 시작했습니다.';
+          } catch (err) {
+            adminStatus.textContent = '로컬 파일(file://) 환경에서는 일괄 압축이 제한됩니다. 아래 개별 링크로 받아 주세요.';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        /* Initial Render */
+        attachImageFallbacks(document);
+        renderPerception();
+        renderForestMap();
+        renderSolstice();
+        renderGarden();
+        renderDeities();
+        renderRelationshipOverview();
+      })();
+    </script>
+  </body>
+</html>
